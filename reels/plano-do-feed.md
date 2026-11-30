@@ -68,7 +68,7 @@ Vem conhecer o meu ateliê e me conta: qual peça você sonha ter em casa?
 ### 3 · Chanucá (carrossel)
 
 Luz que passa de geração em geração. 🕎
-Chanukiá, castiçais, copinhos de kidush… peças de Judaica pintadas à mão, com o desenho, as cores e o nome que você escolher.
+Chanukiá, castiçais, copinhos para velas ou para o kidush… peças judaicas pintadas à mão, com o desenho, as cores e o nome que você escolher.
 Arraste para ver e me chama pelo link na bio para encomendar.
 
 Chag Chanucá Sameach!

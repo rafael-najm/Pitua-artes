@@ -24,6 +24,13 @@ def capa(foto, eyebrow, titulo):
             f'<p class="eyebrow">{eyebrow}</p><h1 class="titulo">{titulo}</h1></div></div>')
 
 
+def capa_clara(foto, eyebrow, titulo):
+    """Capa para foto larga com fundo branco: a peça inteira, sem corte, e o título embaixo."""
+    src = (PASTA / foto).as_uri()
+    return (f'<div class="sl capa-clara"><img class="larga" src="{src}" alt=""><div class="bloco">'
+            f'<p class="eyebrow">{eyebrow}</p><h1 class="titulo">{titulo}</h1></div></div>')
+
+
 def foto(c, nome):
     return f'<div class="sl"><img class="cheia" src="{u(c)}" alt=""><span class="tag">{nome}</span></div>'
 
@@ -58,15 +65,15 @@ CARROSSEIS = {
         cta('Encomende o seu<br><em>presente de fim de ano.</em>', 'Cada peça é pintada à mão, só para quem vai receber.'),
     ],
     'chanuka': [
-        capa('pecas/casticais-shabat-shalom/01.jpg', 'Judaica pintada à mão', 'Luz que passa<br><em>de geração em geração.</em>'),
-        frase('Peças de Judaica<br><em>com a sua história.</em>',
+        capa_clara('fotos/chanukia-chanukah.webp', 'Peças judaicas pintadas à mão', 'Luz que passa<br><em>de geração em geração.</em>'),
+        frase('Peças judaicas<br><em>com a sua história.</em>',
               'Você escolhe a peça e me conta a sua ideia. Eu crio o desenho e pinto à mão, com as cores que você quiser.'),
         quad(P + 'chanukia.webp', 'Chanukiá', 'Pintada à mão, com as cores e o desenho que você escolher.'),
         quad(P + 'par-de-casticais.webp', 'Par de Castiçais', 'Para acender as velas do Shabat.'),
-        quad(P + 'copinhos-shabat.webp', 'Par de Copinhos', 'Para o kidush, com o nome da família.'),
+        quad(P + 'copinhos-shabat.webp', 'Par de Copinhos', 'Para velas ou, separados, para o kidush.'),
         foto('pecas/taca-de-kidush/01.jpg', 'Kos de Kidush · acervo'),
         foto('pecas/prato-de-shabat/01.jpg', 'Prato de Shabat Paz · Salam · Shalom · acervo'),
-        cta('Chag <em>Chanucá Sameach!</em>', 'Peças de Judaica pintadas à mão, sob encomenda.'),
+        cta('Chag <em>Chanucá Sameach!</em>', 'Peças judaicas pintadas à mão, sob encomenda.'),
     ],
     'vasos-do-acervo': [
         capa('pecas/vaso-peixes/01.jpg', 'Acervo Pituá', 'Vasos que são<br><em>obras de arte.</em>'),
