@@ -149,4 +149,31 @@ REELS = {
                 'chamada': 'Encomende pelo link na bio'},
         'capa': 1.6,
     },
+    # ——— Box de Arte para as Férias (clipes da pasta Kids: BRUTOS=.../kids) ———
+    'kids-bordado': {
+        'arquivo': 'kids-02-bordado',
+        'xf': 0.3,
+        'cor': 'eq=saturation=1.06:contrast=1.03',
+        'cenas': [
+            ('8016', 0.5, 3.0, 1.0),    # o barco bordado, pronto (gancho)
+            ('0976', 119.5, 3.0, 1.0),  # os 3 cartões para escolher
+            ('0976', 13.0, 6.0, 2.0),   # começando: agulha e linha
+            ('0976', 63.0, 18.0, 3.0),  # bordando (acelerado)
+            ('0976', 83.0, 15.0, 3.0),  # bordando (acelerado)
+            ('0976', 139.0, 8.0, 2.0),  # as ondas prontas
+            ('8016', 1.0, 5.0, 1.0),    # resultado final
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 2.7, 'kids': True, 'pos': 'alto', 'titulo': 'Bordado para<br>crianças? Sim!'},
+            {'cena': 1, 'mais': 0.3, 'dur': 2.5, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '3 desenhos<br>para escolher'},
+            {'cena': 2, 'mais': 0.3, 'dur': 2.5, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': 'Os furinhos<br>já vêm prontos'},
+            {'cena': 3, 'mais': 0.5, 'dur': 4.5, 'kids': True, 'pos': 'baixo', 'cor': 3, 'titulo': 'É só passar a linha,<br>ponto por ponto'},
+            {'cena': 6, 'mais': 0.3, 'dur': 4.0, 'kids': True, 'pos': 'alto', 'cor': 0, 'titulo': 'E no final<br>fica assim!'},
+        ],
+        'fim': {'kids': True, 'titulo': 'Box de Arte<br>para as Férias', 'texto': '4 aulas gravadas + todo o material incluso',
+                'chips': ['Miçangas', 'Ritmos em papel', 'Bordado', 'Escultura de papel'],
+                'datas': 'Para crianças de 7 a 12 anos<br>Encomendas até 15/12 · Entrega até 22/12',
+                'zap': 'WhatsApp (21) 98268-2029', 'dur': 4.5},
+        'capa': 1.0,
+    },
 }

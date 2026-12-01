@@ -28,7 +28,7 @@ COR = ("eq=contrast=1.1:brightness=0.005:saturation=1.25,"
 
 
 def clipe(nome):
-    achados = list((BRUTOS / 'mezz').glob(f'*_{nome}.mp4'))
+    achados = list((BRUTOS / 'mezz').glob(f'*_{nome}.mp4')) or list((BRUTOS / 'mezz').glob(f'{nome}.mp4'))
     assert len(achados) == 1, nome
     return achados[0]
 
@@ -39,8 +39,16 @@ def sh(*args):
 
 # ——— textos e cartelas (HTML -> PNG transparente)
 
+CORES_KIDS = ['coral', 'amarelo', 'turquesa', 'magenta']
+
+
 def texto(t):
     pos = t.get('pos', 'baixo')
+    if t.get('kids'):  # estilo do Box de Arte: cada linha numa faixa colorida
+        linhas = t['titulo'].split('<br>')
+        c0 = t.get('cor', 0)
+        faixas = ''.join(f'<span class="faixa {CORES_KIDS[(c0 + i) % 4]}">{l}</span>' for i, l in enumerate(linhas))
+        return f'<div class="ov kids {pos}"><div class="bloco">{faixas}</div></div>'
     eb = f'<p class="eyebrow">{t["eyebrow"]}</p>' if t.get('eyebrow') else ''
     tx = f'<p class="texto">{t["texto"]}</p>' if t.get('texto') else ''
     return (f'<div class="ov {pos}"><div class="bloco">{eb}'
@@ -48,6 +56,12 @@ def texto(t):
 
 
 def fim(f):
+    if f.get('kids'):
+        chips = ''.join(f'<span class="{CORES_KIDS[i % 4]}">{c}</span>' for i, c in enumerate(f['chips']))
+        return (f'<div class="fim kids"><img class="logo" src="{LOGO}" alt="">'
+                f'<h1 class="titulo">{f["titulo"]}</h1><p class="texto">{f.get("texto", "")}</p>'
+                f'<div class="chips">{chips}</div><p class="datas">{f["datas"]}</p>'
+                f'<p class="zap">{f["zap"]}</p></div>')
     azul = f.get('fundo') == 'azul'
     return (f'<div class="fim {"azul" if azul else ""}"><img class="logo" src="{LOGO_CLARO if azul else LOGO}" alt="">'
             f'<h1 class="titulo">{f["titulo"]}</h1><p class="texto">{f.get("texto", "")}</p>'
@@ -100,7 +114,7 @@ def monta(nome, r):
     for i, (c, ss, src, vel) in enumerate(r['cenas']):
         out = d / f'cena{i}.mp4'
         sh('ffmpeg', '-v', 'error', '-y', '-ss', ss, '-t', src, '-i', clipe(c),
-           '-vf', f'setpts=PTS/{vel},fps={FPS},{COR},format=yuv420p',
+           '-vf', f'setpts=PTS/{vel},fps={FPS},{r.get("cor", COR)},format=yuv420p',
            '-c:v', 'libx264', '-crf', 14, '-preset', 'fast', '-an', out)
         cenas.append(out)
         durs.append(round(src / vel, 3))

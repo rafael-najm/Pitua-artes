@@ -60,3 +60,27 @@ body { background: transparent; -webkit-font-smoothing: antialiased; }
 .sl.capa-clara .eyebrow { color: #5f6b76; }
 .sl.capa-clara .titulo { color: #174b83; font-size: 92px; }
 .sl.capa-clara .titulo em { color: #159daa; }
+
+/* ——— Box de Arte para as Férias (kids): faixas coloridas, como na arte do kit ——— */
+.ov.kids::before { display: none; }
+.ov.kids .bloco { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-shadow: none; }
+.ov.kids.centro .bloco { align-items: center; }
+.ov.kids.centro::before { display: none; }
+.faixa { display: inline-block; font-family: 'Jost', sans-serif; font-weight: 650; font-size: 74px; line-height: 1.1;
+  padding: 10px 30px 14px; border-radius: 22px; color: #fff; box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.45); }
+.faixa:nth-child(odd) { transform: rotate(-1.5deg); }
+.faixa:nth-child(even) { transform: rotate(1.2deg); }
+.faixa.coral { background: #e8553e; }
+.faixa.amarelo { background: #f6c343; color: #263746; }
+.faixa.turquesa { background: #159daa; }
+.faixa.magenta { background: #c2306f; }
+.fim.kids { background: #fbf3e6; padding: 0 90px 160px; }
+.fim.kids .logo { width: 330px; margin-bottom: 60px; }
+.fim.kids .titulo { font-family: 'Jost', sans-serif; font-weight: 650; font-size: 96px; color: #174b83; line-height: 1.05; }
+.fim.kids .texto { font-size: 40px; margin-top: 26px; }
+.fim.kids .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 50px; }
+.fim.kids .chips span { font-size: 32px; font-weight: 600; color: #fff; padding: 12px 26px; border-radius: 999px; }
+.fim.kids .chips .coral { background: #e8553e; } .fim.kids .chips .amarelo { background: #f6c343; color: #263746; }
+.fim.kids .chips .turquesa { background: #159daa; } .fim.kids .chips .magenta { background: #c2306f; }
+.fim.kids .datas { margin-top: 50px; font-size: 36px; font-weight: 500; color: #263746; line-height: 1.5; }
+.fim.kids .zap { margin-top: 34px; background: #1f9d55; color: #fff; font-size: 40px; font-weight: 600; padding: 22px 46px; border-radius: 999px; }
