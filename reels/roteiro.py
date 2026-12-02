@@ -5,6 +5,12 @@ textos: de/até em segundos do vídeo final; pos = 'alto', 'baixo' ou 'centro'.
 Cada cena começa 0,4 s antes do fim da anterior (transição suave).
 """
 
+KIDS_COR = 'eq=contrast=1.06:saturation=1.15:brightness=0.015'
+FIM_KIDS = {'kids': True, 'titulo': 'Box de Arte<br>para as Férias', 'texto': '4 aulas gravadas + todo o material incluso',
+                'chips': ['Miçangas', 'Ritmos em papel', 'Bordado', 'Escultura de papel'],
+                'datas': 'Para crianças de 7 a 12 anos<br>Encomendas até 15/12 · Entrega até 22/12',
+                'zap': 'WhatsApp (21) 98268-2029', 'dur': 4.5}
+
 REELS = {
     'shabat': {
         'arquivo': '01-shabat-shalom',
@@ -150,16 +156,17 @@ REELS = {
         'capa': 1.6,
     },
     # ——— Box de Arte para as Férias (clipes da pasta Kids: BRUTOS=.../kids) ———
+    # clipes de foto (arteN, sanfonada, kitcaixa, kitarte) são gerados com zoom lento a partir das imagens da pasta
     'kids-bordado': {
         'arquivo': 'kids-02-bordado',
         'xf': 0.3,
-        'cor': 'eq=saturation=1.06:contrast=1.03',
+        'cor': KIDS_COR,
         'cenas': [
             ('8016', 0.5, 3.0, 1.0),    # o barco bordado, pronto (gancho)
             ('0976', 119.5, 3.0, 1.0),  # os 3 cartões para escolher
             ('0976', 13.0, 6.0, 2.0),   # começando: agulha e linha
-            ('0976', 63.0, 18.0, 3.0),  # bordando (acelerado)
-            ('0976', 83.0, 15.0, 3.0),  # bordando (acelerado)
+            ('8014', 25.0, 335.0, 40.0),  # a criança bordando as velas (acelerado)
+            ('8014', 540.0, 205.0, 40.0), # o sol e as ondas (acelerado)
             ('0976', 139.0, 8.0, 2.0),  # as ondas prontas
             ('8016', 1.0, 5.0, 1.0),    # resultado final
         ],
@@ -170,10 +177,78 @@ REELS = {
             {'cena': 3, 'mais': 0.5, 'dur': 4.5, 'kids': True, 'pos': 'baixo', 'cor': 3, 'titulo': 'É só passar a linha,<br>ponto por ponto'},
             {'cena': 6, 'mais': 0.3, 'dur': 4.0, 'kids': True, 'pos': 'alto', 'cor': 0, 'titulo': 'E no final<br>fica assim!'},
         ],
-        'fim': {'kids': True, 'titulo': 'Box de Arte<br>para as Férias', 'texto': '4 aulas gravadas + todo o material incluso',
-                'chips': ['Miçangas', 'Ritmos em papel', 'Bordado', 'Escultura de papel'],
-                'datas': 'Para crianças de 7 a 12 anos<br>Encomendas até 15/12 · Entrega até 22/12',
-                'zap': 'WhatsApp (21) 98268-2029', 'dur': 4.5},
+        'fim': FIM_KIDS,
+        'capa': 1.0,
+    },
+    'kids-ferias': {
+        'arquivo': 'kids-01-ferias-chegando',
+        'xf': 0.25,
+        'cor': KIDS_COR,
+        'cenas': [
+            ('0981', 60.0, 300.0, 100.0),  # miçangas indo para os fios (bem acelerado)
+            ('8003', 0.5, 2.5, 1.0),       # 1. quadro de miçangas pronto
+            ('arte5', 0.2, 1.6, 1.0),      # 2. ritmos em papel
+            ('arte2', 0.2, 1.6, 1.0),
+            ('8014', 200.0, 240.0, 80.0),  # 3. a criança bordando
+            ('8016', 1.0, 2.0, 1.0),       #    o barco pronto
+            ('sanfonada', 0.2, 3.0, 1.0),  # 4. escultura de papel
+            ('kitcaixa', 0.2, 3.5, 1.0),   # a caixa com todo o material
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 2.8, 'kids': True, 'pos': 'alto', 'titulo': 'Férias chegando…<br>e agora?'},
+            {'cena': 1, 'mais': 0.2, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': '1. Quadro de miçangas'},
+            {'cena': 2, 'mais': 0.2, 'dur': 2.7, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '2. Ritmos em papel'},
+            {'cena': 4, 'mais': 0.2, 'dur': 4.3, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
+            {'cena': 6, 'mais': 0.2, 'dur': 2.6, 'kids': True, 'pos': 'baixo', 'cor': 3, 'titulo': '4. Escultura de papel'},
+            {'cena': 7, 'mais': 0.2, 'dur': 3.1, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': 'Todo o material incluso<br>+ aulas em vídeo'},
+        ],
+        'fim': FIM_KIDS,
+        'capa': 1.2,
+    },
+    'kids-micangas': {
+        'arquivo': 'kids-03-micangas',
+        'xf': 0.3,
+        'cor': KIDS_COR,
+        'cenas': [
+            ('8003', 0.3, 3.0, 1.0),        # o quadro pronto (gancho)
+            ('0981', 10.0, 3.0, 1.0),       # o molde da borboleta e os fios no palito
+            ('0981', 30.0, 420.0, 60.0),    # fileira por fileira (acelerado)
+            ('0981', 490.0, 560.0, 60.0),   # cor por cor (acelerado)
+            ('0981', 1062.0, 30.0, 6.0),    # terminando
+            ('8004', 1.0, 4.0, 1.0),        # pronto, pendurado
+            ('8005', 1.0, 3.0, 1.0),
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 2.7, 'kids': True, 'pos': 'baixo', 'titulo': 'Olha o que dá pra<br>fazer com miçangas!'},
+            {'cena': 1, 'mais': 0.2, 'dur': 2.6, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': 'Escolha o tema:<br>coração, borboleta<br>ou foguete'},
+            {'cena': 2, 'mais': 0.4, 'dur': 4.5, 'kids': True, 'pos': 'alto', 'cor': 2, 'titulo': 'Siga o desenho,<br>fileira por fileira'},
+            {'cena': 3, 'mais': 0.4, 'dur': 4.0, 'kids': True, 'pos': 'alto', 'cor': 3, 'titulo': 'cor por cor…'},
+            {'cena': 5, 'mais': 0.3, 'dur': 3.5, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': 'E no final<br>fica assim!'},
+        ],
+        'fim': FIM_KIDS,
+        'capa': 1.0,
+    },
+    'kids-quatro-artes': {
+        'arquivo': 'kids-04-quatro-artes',
+        'xf': 0.25,
+        'cor': KIDS_COR,
+        'cenas': [
+            ('kitarte', 0.2, 2.6, 1.0),
+            ('8004', 2.0, 2.4, 1.0),       # 1. miçangas
+            ('arte6', 0.2, 2.4, 1.0),      # 2. ritmos em papel
+            ('8016', 0.5, 2.4, 1.0),       # 3. bordado
+            ('sanfonada', 0.2, 2.4, 1.0),  # 4. escultura de papel
+            ('arte4', 0.2, 3.2, 1.0),      # a pergunta
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 2.3, 'kids': True, 'pos': 'centro', 'titulo': '4 artes<br>em 1 caixa!'},
+            {'cena': 1, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': '1. Miçangas'},
+            {'cena': 2, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '2. Ritmos em papel'},
+            {'cena': 3, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
+            {'cena': 4, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 3, 'titulo': '4. Escultura de papel'},
+            {'cena': 5, 'mais': 0.15, 'dur': 2.9, 'kids': True, 'pos': 'centro', 'cor': 2, 'titulo': 'Qual você faria<br>primeiro?<br>1, 2, 3 ou 4?'},
+        ],
+        'fim': FIM_KIDS,
         'capa': 1.0,
     },
 }
