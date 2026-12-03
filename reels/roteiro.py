@@ -5,9 +5,9 @@ textos: de/até em segundos do vídeo final; pos = 'alto', 'baixo' ou 'centro'.
 Cada cena começa 0,4 s antes do fim da anterior (transição suave).
 """
 
-KIDS_COR = 'eq=contrast=1.06:saturation=1.15:brightness=0.015'
-FIM_KIDS = {'kids': True, 'titulo': 'Box de Arte<br>para as Férias', 'texto': '4 aulas gravadas + todo o material incluso',
-                'chips': ['Miçangas', 'Ritmos em papel', 'Bordado', 'Escultura de papel'],
+KIDS_COR = 'eq=gamma=1.22:contrast=1.05:saturation=1.12:brightness=0.02,unsharp=5:5:0.3'
+FIM_KIDS = {'kids': True, 'titulo': 'Kit de Arte<br>Pituá Kids', 'texto': '3 aulas em vídeo + todo o material incluso',
+                'chips': ['Miçangas', 'Ritmos em papel', 'Bordado'],
                 'datas': 'Para crianças de 7 a 12 anos<br>Encomendas até 15/12 · Entrega até 22/12',
                 'zap': 'WhatsApp (21) 98268-2029', 'dur': 4.5}
 
@@ -155,8 +155,8 @@ REELS = {
                 'chamada': 'Encomende pelo link na bio'},
         'capa': 1.6,
     },
-    # ——— Box de Arte para as Férias (clipes da pasta Kids: BRUTOS=.../kids) ———
-    # clipes de foto (arteN, sanfonada, kitcaixa, kitarte) são gerados com zoom lento a partir das imagens da pasta
+    # ——— Kit de Arte Pituá Kids (clipes da pasta Kids: BRUTOS=.../kids) ———
+    # clipes de foto (arteN, kitcaixa) são gerados com zoom lento a partir das imagens da pasta
     'kids-bordado': {
         'arquivo': 'kids-02-bordado',
         'xf': 0.3,
@@ -191,7 +191,6 @@ REELS = {
             ('arte2', 0.2, 1.6, 1.0),
             ('8014', 200.0, 240.0, 80.0),  # 3. a criança bordando
             ('8016', 1.0, 2.0, 1.0),       #    o barco pronto
-            ('sanfonada', 0.2, 3.0, 1.0),  # 4. escultura de papel
             ('kitcaixa', 0.2, 3.5, 1.0),   # a caixa com todo o material
         ],
         'textos': [
@@ -199,8 +198,7 @@ REELS = {
             {'cena': 1, 'mais': 0.2, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': '1. Quadro de miçangas'},
             {'cena': 2, 'mais': 0.2, 'dur': 2.7, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '2. Ritmos em papel'},
             {'cena': 4, 'mais': 0.2, 'dur': 4.3, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
-            {'cena': 6, 'mais': 0.2, 'dur': 2.6, 'kids': True, 'pos': 'baixo', 'cor': 3, 'titulo': '4. Escultura de papel'},
-            {'cena': 7, 'mais': 0.2, 'dur': 3.1, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': 'Todo o material incluso<br>+ aulas em vídeo'},
+            {'cena': 6, 'mais': 0.2, 'dur': 3.1, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': 'Todo o material incluso<br>+ aulas em vídeo'},
         ],
         'fim': FIM_KIDS,
         'capa': 1.2,
@@ -228,25 +226,23 @@ REELS = {
         'fim': FIM_KIDS,
         'capa': 1.0,
     },
-    'kids-quatro-artes': {
-        'arquivo': 'kids-04-quatro-artes',
+    'kids-tres-artes': {
+        'arquivo': 'kids-04-tres-artes',
         'xf': 0.25,
         'cor': KIDS_COR,
         'cenas': [
-            ('kitarte', 0.2, 2.6, 1.0),
+            ('kitcaixa', 0.2, 2.6, 1.0),   # o kit com todo o material
             ('8004', 2.0, 2.4, 1.0),       # 1. miçangas
             ('arte6', 0.2, 2.4, 1.0),      # 2. ritmos em papel
             ('8016', 0.5, 2.4, 1.0),       # 3. bordado
-            ('sanfonada', 0.2, 2.4, 1.0),  # 4. escultura de papel
             ('arte4', 0.2, 3.2, 1.0),      # a pergunta
         ],
         'textos': [
-            {'cena': 0, 'mais': 0.1, 'dur': 2.3, 'kids': True, 'pos': 'centro', 'titulo': '4 artes<br>em 1 caixa!'},
+            {'cena': 0, 'mais': 0.1, 'dur': 2.3, 'kids': True, 'pos': 'centro', 'titulo': '3 artes<br>em 1 kit!'},
             {'cena': 1, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': '1. Miçangas'},
             {'cena': 2, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '2. Ritmos em papel'},
             {'cena': 3, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
-            {'cena': 4, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 3, 'titulo': '4. Escultura de papel'},
-            {'cena': 5, 'mais': 0.15, 'dur': 2.9, 'kids': True, 'pos': 'centro', 'cor': 2, 'titulo': 'Qual você faria<br>primeiro?<br>1, 2, 3 ou 4?'},
+            {'cena': 4, 'mais': 0.15, 'dur': 2.9, 'kids': True, 'pos': 'centro', 'cor': 3, 'titulo': 'Qual você faria<br>primeiro?<br>1, 2 ou 3?'},
         ],
         'fim': FIM_KIDS,
         'capa': 1.0,
