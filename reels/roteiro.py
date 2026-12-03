@@ -238,7 +238,7 @@ REELS = {
             ('arte4', 0.2, 3.2, 1.0),      # a pergunta
         ],
         'textos': [
-            {'cena': 0, 'mais': 0.1, 'dur': 2.3, 'kids': True, 'pos': 'centro', 'titulo': '3 artes<br>em 1 kit!'},
+            {'cena': 0, 'mais': 0.1, 'dur': 2.3, 'kids': True, 'pos': 'alto', 'titulo': '3 artes<br>em 1 kit!'},
             {'cena': 1, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': '1. Miçangas'},
             {'cena': 2, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '2. Ritmos em papel'},
             {'cena': 3, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
