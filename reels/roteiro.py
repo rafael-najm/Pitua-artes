@@ -6,10 +6,10 @@ Cada cena começa 0,4 s antes do fim da anterior (transição suave).
 """
 
 KIDS_COR = 'eq=gamma=1.22:contrast=1.05:saturation=1.12:brightness=0.02,unsharp=5:5:0.3'
-FIM_KIDS = {'kids': True, 'titulo': 'Kit de Arte<br>Pituá Kids', 'texto': '3 aulas em vídeo + todo o material incluso',
+FIM_KIDS = {'kids': True, 'titulo': 'Kit de Arte<br>Kids', 'texto': '3 aulas em vídeo + todo o material incluso',
                 'chips': ['Miçangas', 'Ritmos em papel', 'Bordado'],
                 'datas': 'Para crianças de 7 a 12 anos<br>Encomendas até 15/12 · Entrega até 22/12',
-                'zap': 'WhatsApp (21) 98268-2029', 'dur': 4.5}
+                'zap': 'WhatsApp (21) 96884-3029', 'dur': 4.5}
 
 REELS = {
     'shabat': {
@@ -156,7 +156,7 @@ REELS = {
         'capa': 1.6,
     },
     # ——— Kit de Arte Pituá Kids (clipes da pasta Kids: BRUTOS=.../kids) ———
-    # clipes de foto (arteN, kitcaixa) são gerados com zoom lento a partir das imagens da pasta
+    # clipes gerados: arteN (fotos com zoom lento), ritmos (reels/ritmos.py) e kitcaixa (foto do kit sobre a mesa)
     'kids-bordado': {
         'arquivo': 'kids-02-bordado',
         'xf': 0.3,
@@ -187,8 +187,7 @@ REELS = {
         'cenas': [
             ('0981', 60.0, 300.0, 100.0),  # miçangas indo para os fios (bem acelerado)
             ('8003', 0.5, 2.5, 1.0),       # 1. quadro de miçangas pronto
-            ('arte5', 0.2, 1.6, 1.0),      # 2. ritmos em papel
-            ('arte2', 0.2, 1.6, 1.0),
+            ('ritmos', 0.0, 3.8, 1.0),     # 2. ritmos em papel: os quadros chegando na mesa
             ('8014', 200.0, 240.0, 80.0),  # 3. a criança bordando
             ('8016', 1.0, 2.0, 1.0),       #    o barco pronto
             ('kitcaixa', 0.2, 3.5, 1.0),   # a caixa com todo o material
@@ -196,9 +195,9 @@ REELS = {
         'textos': [
             {'cena': 0, 'mais': 0.1, 'dur': 2.8, 'kids': True, 'pos': 'alto', 'titulo': 'Férias chegando…<br>e agora?'},
             {'cena': 1, 'mais': 0.2, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': '1. Quadro de miçangas'},
-            {'cena': 2, 'mais': 0.2, 'dur': 2.7, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '2. Ritmos em papel'},
-            {'cena': 4, 'mais': 0.2, 'dur': 4.3, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
-            {'cena': 6, 'mais': 0.2, 'dur': 3.1, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': 'Todo o material incluso<br>+ aulas em vídeo'},
+            {'cena': 2, 'mais': 0.2, 'dur': 3.3, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': '2. Ritmos em papel'},
+            {'cena': 3, 'mais': 0.2, 'dur': 4.3, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
+            {'cena': 5, 'mais': 0.2, 'dur': 3.1, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': 'Todo o material incluso<br>+ aulas em vídeo'},
         ],
         'fim': FIM_KIDS,
         'capa': 1.2,
@@ -233,14 +232,14 @@ REELS = {
         'cenas': [
             ('kitcaixa', 0.2, 2.6, 1.0),   # o kit com todo o material
             ('8004', 2.0, 2.4, 1.0),       # 1. miçangas
-            ('arte6', 0.2, 2.4, 1.0),      # 2. ritmos em papel
+            ('ritmos', 0.0, 3.8, 1.0),     # 2. ritmos em papel: os quadros chegando na mesa
             ('8016', 0.5, 2.4, 1.0),       # 3. bordado
             ('arte4', 0.2, 3.2, 1.0),      # a pergunta
         ],
         'textos': [
             {'cena': 0, 'mais': 0.1, 'dur': 2.3, 'kids': True, 'pos': 'alto', 'titulo': '3 artes<br>em 1 kit!'},
             {'cena': 1, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 0, 'titulo': '1. Miçangas'},
-            {'cena': 2, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 1, 'titulo': '2. Ritmos em papel'},
+            {'cena': 2, 'mais': 0.15, 'dur': 3.4, 'kids': True, 'pos': 'alto', 'cor': 1, 'titulo': '2. Ritmos em papel'},
             {'cena': 3, 'mais': 0.15, 'dur': 2.1, 'kids': True, 'pos': 'baixo', 'cor': 2, 'titulo': '3. Bordado'},
             {'cena': 4, 'mais': 0.15, 'dur': 2.9, 'kids': True, 'pos': 'centro', 'cor': 3, 'titulo': 'Qual você faria<br>primeiro?<br>1, 2 ou 3?'},
         ],
