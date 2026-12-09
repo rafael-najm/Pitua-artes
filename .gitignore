@@ -11,3 +11,5 @@ catalogo/*.pdf
 stories/.build/
 stories/saida/
 __pycache__/
+impressos/.build/
+impressos/saida/
