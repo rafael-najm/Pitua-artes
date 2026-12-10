@@ -55,8 +55,34 @@ def foto(origem: Path, nome: str, largura=1000, proporcao=None, foco=(0.5, 0.5))
     return destino.as_uri()
 
 
+FOTOS_ESPECIAIS = {('tabua-de-queijos-orquideas', 1): PASTA / 'fotos' / 'tabua-de-queijos-vertical.jpg'}
+
+
 def peca(slug, n=1, **kw):
-    return foto(ASSETS / 'pecas' / slug / f'{n:02d}.jpg', f'{slug}-{n}', **kw)
+    origem = FOTOS_ESPECIAIS.get((slug, n), ASSETS / 'pecas' / slug / f'{n:02d}.jpg')
+    return foto(origem, f'{slug}-{n}', **kw)
+
+
+def peca_centrada(slug, proporcao, largura=1700, margem=0.10):
+    """Recorta a foto centralizando a própria peça (acha a peça pelo contraste com o fundo)."""
+    import numpy as np
+    destino = BUILD / f'{slug}-centro-{proporcao:.3f}.jpg'
+    if not destino.exists():
+        im = Image.open(ASSETS / 'pecas' / slug / '01.jpg').convert('RGB')
+        a = np.asarray(im).astype(np.float32)
+        borda = np.concatenate([a[:10].reshape(-1, 3), a[-10:].reshape(-1, 3), a[:, :10].reshape(-1, 3), a[:, -10:].reshape(-1, 3)])
+        fundo = np.median(borda, 0)
+        dif = np.abs(a - fundo).max(2) > 28
+        ys, xs = np.where(dif)
+        x0, x1 = np.percentile(xs, [0.5, 99.5]); y0, y1 = np.percentile(ys, [0.5, 99.5])
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        bw, bh = (x1 - x0) * (1 + 2 * margem), (y1 - y0) * (1 + 2 * margem)
+        w = max(bw, bh * proporcao); h = w / proporcao
+        caixa = (round(cx - w / 2), round(cy - h / 2), round(cx + w / 2), round(cy + h / 2))
+        tela = Image.new('RGB', (caixa[2] - caixa[0], caixa[3] - caixa[1]), tuple(int(v) for v in fundo))
+        tela.paste(im, (-caixa[0], -caixa[1]))
+        tela.resize((largura, round(largura / proporcao)), Image.LANCZOS).save(destino, quality=88)
+    return destino.as_uri()
 
 
 def logo(escuro=False, grande=False):
@@ -110,7 +136,7 @@ def abertura(img, eyebrow, titulo, texto, foco=(0.5, 0.5)):
 
 
 DESTAQUE_MESA = ['aparelho-risoto-horta', 'petisqueira-tropical', ('manteigueira-borboletas', 'latinhas-sardinha-e-atum'),
-                 'queijeira-hibisco', 'travessa-limoes', 'jarra-olho-grego', 'boleira-confeitaria']
+                 'queijeira-hibisco', 'travessa-limoes', 'jarra-olho-grego', 'tabua-de-queijos-orquideas']
 DESTAQUE_BEBE = ['conjunto-quarto-do-bebe-menino-rafa', 'abajur-menino-rafa']
 DESTAQUE_CASA = ['elefante-real', 'jardineira-mata-atlantica', 'casticais-shabat-shalom', 'relogio-imari',
                  'vaso-peixes', 'anfora-cisnes', 'banquetas-jardim-oriental']
@@ -165,7 +191,7 @@ def catalogo():
             num[0] += 1
             assert (slug, 1) not in usadas, slug
             usadas.add((slug, 1))
-            img = peca(slug, 1, largura=1700, proporcao=210 / 126)
+            img = peca_centrada(slug, 210 / 126)
             metades += (f'<div class="metade"><img src="{img}" alt="">'
                         f'<p class="leg2"><span>nº {num[0]}</span> {escape(por[slug]["nome"])}</p></div>')
         paginas.append(f'<section class="pg a4 dupla {fundo}">{metades}</section>')
