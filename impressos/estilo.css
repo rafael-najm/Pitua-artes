@@ -247,3 +247,16 @@ em { font-style: italic; }
 .detalhe-pg .cta { font-size: 4mm; }
 .detalhe-pg .duas img { aspect-ratio: auto; height: 168mm; }
 .detalhe-pg .texto-det { margin-top: 12mm; margin-bottom: 0; }
+
+/* 4 peças por página, fotos grandes */
+.quatro { background: var(--paper); padding: 9mm 8mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6mm 4mm; }
+.quatro figure { display: flex; flex-direction: column; min-height: 0; }
+.quatro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1mm; }
+.quatro figcaption { margin-top: 2.2mm; font-family: var(--serif); font-size: 4.2mm; color: var(--azul); line-height: 1.2; }
+.quatro figcaption span { font-style: italic; color: var(--turquesa); margin-right: 1.5mm; }
+.quatro .convite { background: var(--azul); border-radius: 1mm; justify-content: center; padding: 0 9mm; color: var(--on-night); }
+.quatro .convite .eyebrow { color: #8fd8df; }
+.quatro .convite h3 { font-family: var(--serif); font-weight: 300; font-size: 9mm; line-height: 1.1; margin-top: 3mm; }
+.quatro .convite h3 em { color: #8fd8df; }
+.quatro .convite p:last-child { margin-top: 5mm; font-size: 4mm; }
+.peca-pg .leg { grid-template-columns: auto 1fr; }

@@ -109,133 +109,104 @@ def abertura(img, eyebrow, titulo, texto, foco=(0.5, 0.5)):
     </section>'''
 
 
+DESTAQUE_MESA = ['aparelho-risoto-horta', 'petisqueira-tropical', 'manteigueira-borboletas', 'queijeira-hibisco',
+                 'latinhas-sardinha-e-atum', 'travessa-limoes', 'jarra-olho-grego', 'boleira-confeitaria']
+DESTAQUE_BEBE = ['conjunto-quarto-do-bebe-menino-rafa', 'abajur-menino-rafa']
+DESTAQUE_CASA = ['elefante-real', 'jardineira-mata-atlantica', 'casticais-shabat-shalom', 'relogio-imari',
+                 'vaso-peixes', 'anfora-cisnes']
+
+
 def catalogo():
+    """Livro de arte enxuto (36 páginas A4): destaques em página inteira, o resto 4 por página. Nenhuma foto se repete."""
     lista = pecas()
-    desc = descricoes()
     por = {p['slug']: p for p in lista}
     paginas = []
     A4 = 210 / 297
+    usadas = set()
 
     def ed(nome, foco=(0.5, 0.5)):
         return foto(ASSETS / 'editorial' / f'{nome}.jpg', f'ed-{nome}', largura=1700, proporcao=A4, foco=foco)
 
     def pc(slug, n=1, foco=(0.5, 0.5)):
+        assert (slug, n) not in usadas, (slug, n)
+        usadas.add((slug, n))
         return foto(ASSETS / 'pecas' / slug / f'{n:02d}.jpg', f'pg-{slug}-{n}', largura=1700, proporcao=A4, foco=foco)
 
-    # capa
+    def principal(slug, largura=1700):
+        assert (slug, 1) not in usadas, slug
+        usadas.add((slug, 1))
+        return peca(slug, 1, largura=largura, proporcao=0.8)
+
+    num = [0]
+
+    def unica(slug, fundo=''):
+        p = por[slug]
+        num[0] += 1
+        paginas.append(f'''
+    <section class="pg a4 peca-pg {fundo}"><img class="principal" src="{principal(slug)}" alt="">
+      <div class="leg"><span class="num">nº {num[0]}</span>
+        <div class="nome"><h2>{escape(p['nome'])}</h2></div></div>
+    </section>''')
+
+    def quatro(slugs):
+        figs = ''
+        for slug in slugs:
+            num[0] += 1
+            figs += (f'<figure><img src="{principal(slug, 1100)}" alt="">'
+                     f'<figcaption><span>nº {num[0]}</span> {escape(por[slug]["nome"])}</figcaption></figure>')
+        for _ in range(4 - len(slugs)):
+            figs += (f'<figure class="convite"><div><p class="eyebrow">Encomendas</p><h3>A sua pode ser a <em>próxima.</em></h3>'
+                     f'<p>{WHATSAPP_TXT}</p></div></figure>')
+        paginas.append(f'<section class="pg a4 quatro">{figs}</section>')
+
+    def secao(destaques, resto):
+        fundos = ['', 'creme']
+        for k, slug in enumerate(destaques):
+            unica(slug, fundos[k % 2])
+        for k in range(0, len(resto), 4):
+            quatro(resto[k:k + 4])
+
+    bebe_todos = [s for s in BEBE if s in por]
+    mesa = [p['slug'] for p in lista if p['cat'] == 'mesa' and p['slug'] not in bebe_todos + DESTAQUE_MESA]
+    judaica = [p['slug'] for p in lista if p['cat'] == 'judaica' and p['slug'] not in DESTAQUE_CASA] + JUDAICA_EXTRA
+    decor = [p['slug'] for p in lista if p['cat'] == 'decoracao' and p['slug'] not in bebe_todos + JUDAICA_EXTRA + DESTAQUE_CASA]
+    parede = [p['slug'] for p in lista if p['cat'] in ('placas', 'sob-medida')]
+
     paginas.append(f'''
     <section class="pg a4 abertura capa-livro"><img class="cheia" src="{ed('hero-tucano', (0.45, 0.5))}" alt="">
       <div class="faixa-logo"><img src="{logo()}" alt="Pituá"></div>
       <div class="bloco"><p class="eyebrow">Acervo · Arte sob encomenda</p>
-      <h1 class="titulo">Porcelana<br><em>pintada à mão</em></h1>
-      <p class="texto">Peças únicas que inspiram a sua.</p></div>
+      <h1 class="titulo">Porcelana<br><em>pintada à mão</em></h1></div>
     </section>''')
 
-    # a artista
-    paginas.append(abertura(ed('0Q2A5605', (0.5, 0.35)), 'A artista',
-        'Uma vida inteira <em>com o pincel na mão</em>',
-        'A avó pintava porcelana, a mãe também. Nathaly começou junto com elas e, aos 11 anos, nas aulas, nunca mais '
-        'parou. Cada peça deste livro foi pintada à mão por ela, camada por camada, com tempo e paciência.'))
-
-    # como encomendar
-    passos = [
-        ('Escolha a inspiração', 'Folheie este livro e anote o número das peças de que mais gostou.'),
-        ('Conte a sua ideia', 'Cores, tamanho, um nome, uma data, a decoração da casa: a gente conversa pelo WhatsApp.'),
-        ('Aprove o desenho', 'A artista cria o desenho e te mostra antes. A pintura só começa quando estiver do seu jeito.'),
-        ('Pintada à mão para você', 'Cor por cor, a peça vai ao forno até ficar pronta para durar uma vida.'),
-    ]
-    li = ''.join(f'<li><span class="num">0{i}</span><h3>{escape(t)}</h3><p>{escape(d)}</p></li>'
-                 for i, (t, d) in enumerate(passos, 1))
-    paginas.append(f'''
-    <section class="pg a4 como livro-como">
-      <p class="eyebrow">Como encomendar</p>
-      <h2 class="titulo">Uma peça que só existe <em>na sua casa.</em></h2>
-      <p class="lede">As peças deste livro fazem parte do acervo da artista e não estão à venda: elas mostram o que a
-      pintura à mão é capaz de fazer. A partir delas, a gente cria a sua, do jeito que você sempre sonhou.</p>
-      <ol class="passos">{li}</ol>
-    </section>''')
-
-    num = [0]
-
-    def pagina_peca(p, fundo):
-        num[0] += 1
-        n = num[0]
-        cat = CATEGORIAS[p['cat']] if p['slug'] not in BEBE else 'Quarto do bebê'
-        paginas.append(f'''
-    <section class="pg a4 peca-pg {fundo}"><img class="principal" src="{peca(p['slug'], 1, largura=1700, proporcao=0.8)}" alt="">
-      <div class="leg"><span class="num">nº {n}</span>
-        <div class="nome"><h2>{escape(p['nome'])}</h2><p>{escape(p['resumo'])}</p></div>
-        <p class="eyebrow">{cat}</p></div>
-    </section>''')
-        return n
-
-    def pagina_detalhe(p, n):
-        fotos = ''.join(f'<img src="{peca(p["slug"], k, largura=1100, proporcao=0.56)}" alt="">' for k in (2, 3))
-        txt = ''.join(f'<p>{escape(t)}</p>' for t in desc.get(p['slug'], []))
-        paginas.append(f'''
-    <section class="pg a4 detalhe-pg"><div class="duas">{fotos}</div>
-      <div class="texto-det"><p class="eyebrow">nº {n} · Detalhes</p><h2 class="titulo">{escape(p['nome'])}</h2>{txt}
-      <p class="cta">Gostou? Ela pode inspirar a sua, com as cores e o desenho que você quiser.</p></div>
-    </section>''')
-
-    def secao(slugs, detalhes):
-        for k, slug in enumerate(slugs):
-            p = por[slug]
-            n = pagina_peca(p, 'creme' if k % 2 else '')
-            if detalhes and n_fotos(slug) >= 3:
-                pagina_detalhe(p, n)
-
-    mesa = [p['slug'] for p in lista if p['cat'] == 'mesa' and p['slug'] not in BEBE]
-    decor = [p['slug'] for p in lista if p['cat'] == 'decoracao' and p['slug'] not in BEBE + JUDAICA_EXTRA]
-    judaica = [p['slug'] for p in lista if p['cat'] == 'judaica'] + [s for s in JUDAICA_EXTRA if s in por]
-    parede = [p['slug'] for p in lista if p['cat'] in ('placas', 'sob-medida')]
-
-    paginas.append(abertura(ed('oficina-aulas-travessa', (0.5, 0.5)), 'Cozinha e mesa posta',
-        'Arte para usar <em>todo dia</em>',
-        'Pratos, travessas, manteigueiras, queijeiras, potes e jarras, pintados com o desenho que combina com a sua casa.'))
-    secao(mesa, True)
+    paginas.append(abertura(pc('aparelho-risoto-horta', 4), 'Cozinha e mesa posta', 'Arte para usar <em>todo dia</em>',
+                            'Pratos, travessas, manteigueiras, potes e jarras, com o desenho que você quiser.'))
+    secao(DESTAQUE_MESA, mesa)
 
     paginas.append(abertura(pc('conjunto-quarto-do-bebe-menino-rafa', 2), 'Quarto do bebê',
-        'Lembranças que <em>crescem junto</em>',
-        'Abajur, potinhos, moringa e conjuntos completos, com o nome, as cores e a história do seu bebê. '
-        'Um presente que vira herança.'))
-    secao([s for s in BEBE if s in por], True)
+                            'Lembranças que <em>crescem junto</em>', 'Com o nome, as cores e a história do seu bebê.'))
+    secao(DESTAQUE_BEBE, [s for s in bebe_todos if s not in DESTAQUE_BEBE])
 
-    paginas.append(abertura(pc('casticais-shabat-shalom', 1), 'Judaica',
-        'Peças que reúnem <em>a família</em>',
-        'Castiçais, kos de kidush, pratos de Shabat e chanukiás, pintados à mão com a história da sua família.'))
-    secao(judaica, False)
+    paginas.append(abertura(ed('hero-araras', (0.55, 0.5)), 'Casa, Judaica e parede',
+                            'Peças que <em>contam histórias</em>', 'Vasos, esculturas, judaica, quadros e projetos sob medida.'))
+    secao(DESTAQUE_CASA, judaica + decor + parede)
 
-    paginas.append(abertura(ed('hero-araras', (0.55, 0.5)), 'Decoração',
-        'Para a sua <em>casa</em>', 'Vasos, cachepôs, esculturas e peças de coleção, cada uma única.'))
-    secao(decor, False)
-
-    paginas.append(abertura(pc('painel-orquideas', 1), 'Na parede e sob medida',
-        'Arte que vai <em>além da mesa</em>', 'Quadros, painéis de azulejos, placas e projetos sob medida.'))
-    secao(parede, False)
-
-    # oficinas
     paginas.append(f'''
-    <section class="pg a4 abertura oficinas-pg"><img class="cheia" src="{ed('oficina-tematica-prato')}" alt="">
+    <section class="pg a4 abertura oficinas-pg"><img class="cheia" src="{ed('0Q2A5603', (0.5, 0.3))}" alt="">
       <div class="bloco"><p class="eyebrow">Oficinas</p><h2 class="titulo">Pintar também <em>é para você</em></h2>
-      <ul class="lista-of"><li><b>Aulas de pintura em porcelana</b> · turmas semanais, do primeiro traço ao acabamento</li>
+      <ul class="lista-of"><li><b>Aulas de pintura em porcelana</b> · turmas semanais</li>
       <li><b>Oficina criativa</b> · um projeto novo a cada encontro</li>
-      <li><b>Workshops</b> · um projeto do começo ao fim, em 2 a 4 aulas</li>
+      <li><b>Workshops</b> · um projeto em 2 a 4 aulas</li>
       <li><b>Oficinas temáticas</b> · aniversários, grupos e empresas</li>
-      <li><b>Kit de Arte Kids</b> · 3 aulas em vídeo e todo o material, de 7 a 12 anos</li></ul></div>
+      <li><b>Kit de Arte Kids</b> · de 7 a 12 anos</li></ul></div>
     </section>''')
-
-    # notas até completar múltiplo de 4 (com a contracapa)
-    while (len(paginas) + 1) % 4:
-        paginas.append('''<section class="pg a4 notas"><p class="eyebrow">Minhas ideias</p>
-          <h2 class="titulo">Anote aqui os números <em>que você amou</em></h2><div class="linhas"></div></section>''')
 
     paginas.append(f'''
     <section class="pg a4 contra">
       <img class="logo" src="{logo(escuro=True)}" alt="Pituá">
       <h2 class="titulo">Encomendas <em>&amp; Oficinas</em></h2>
-      <p class="texto">Conte a sua ideia ou escolha uma peça deste livro como inspiração. A gente responde com
-      o desenho, o prazo e o orçamento.</p>
+      <p class="texto">Escolha uma peça deste livro como inspiração, anote o número e fale com a gente.
+      A artista cria o desenho e mostra antes de pintar.</p>
       <div class="linha">
         <dl>
           <div><dt>WhatsApp</dt><dd>{WHATSAPP_TXT}</dd></div>
@@ -245,7 +216,7 @@ def catalogo():
         <div><div class="qr">{qr()}</div><p class="qr-leg">Aponte a câmera e<br>fale com a gente</p></div>
       </div>
     </section>''')
-    print('páginas do catálogo:', len(paginas))
+    print('páginas do catálogo:', len(paginas), '· peças:', num[0])
     return paginas, ('210mm', '297mm')
 
 
@@ -305,7 +276,7 @@ def folha(peca_html, larg, alt, cols, rows, espelhar=False, aviso=''):
 
 def banner():
     fotos = ''.join(f'<img src="{peca(s, 1, largura=1600, proporcao=0.8)}" alt="">'
-                    for s in ('elefante-real', 'vaso-peixes', 'jardineira-mata-atlantica'))
+                    for s in ('manteigueira-borboletas', 'aparelho-risoto-horta', 'queijeira-hibisco'))
     return f'''<section class="pg banner">
       <div class="topo"><img class="logo" src="{logo(grande=True)}" alt="Pituá"><p class="assina">Arte sob encomenda</p>
       <p class="sub">Porcelana pintada à mão</p></div>
