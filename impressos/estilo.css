@@ -260,3 +260,12 @@ em { font-style: italic; }
 .quatro .convite h3 em { color: #8fd8df; }
 .quatro .convite p:last-child { margin-top: 5mm; font-size: 4mm; }
 .peca-pg .leg { grid-template-columns: auto 1fr; }
+
+/* duas peças na mesma página, cada uma em meia página */
+.dupla { background: var(--paper); display: grid; grid-template-rows: 1fr 1fr; }
+.dupla.creme { background: var(--creme); }
+.dupla .metade { position: relative; display: flex; flex-direction: column; }
+.dupla .metade img { width: 210mm; height: 126mm; object-fit: cover; }
+.dupla .metade + .metade { border-top: 0.3mm solid var(--line); }
+.dupla .leg2 { padding: 0 14mm; flex: 1; display: flex; align-items: center; font-family: var(--serif); font-size: 6.4mm; color: var(--azul); }
+.dupla .leg2 span { font-style: italic; color: var(--turquesa); margin-right: 3mm; }

@@ -109,11 +109,11 @@ def abertura(img, eyebrow, titulo, texto, foco=(0.5, 0.5)):
     </section>'''
 
 
-DESTAQUE_MESA = ['aparelho-risoto-horta', 'petisqueira-tropical', 'manteigueira-borboletas', 'queijeira-hibisco',
-                 'latinhas-sardinha-e-atum', 'travessa-limoes', 'jarra-olho-grego', 'boleira-confeitaria']
+DESTAQUE_MESA = ['aparelho-risoto-horta', 'petisqueira-tropical', ('manteigueira-borboletas', 'latinhas-sardinha-e-atum'),
+                 'queijeira-hibisco', 'travessa-limoes', 'jarra-olho-grego', 'boleira-confeitaria']
 DESTAQUE_BEBE = ['conjunto-quarto-do-bebe-menino-rafa', 'abajur-menino-rafa']
 DESTAQUE_CASA = ['elefante-real', 'jardineira-mata-atlantica', 'casticais-shabat-shalom', 'relogio-imari',
-                 'vaso-peixes', 'anfora-cisnes']
+                 'vaso-peixes', 'anfora-cisnes', 'banquetas-jardim-oriental']
 
 
 def catalogo():
@@ -159,15 +159,30 @@ def catalogo():
                      f'<p>{WHATSAPP_TXT}</p></div></figure>')
         paginas.append(f'<section class="pg a4 quatro">{figs}</section>')
 
+    def dupla(slugs, fundo=''):
+        metades = ''
+        for slug in slugs:
+            num[0] += 1
+            assert (slug, 1) not in usadas, slug
+            usadas.add((slug, 1))
+            img = peca(slug, 1, largura=1700, proporcao=210 / 126)
+            metades += (f'<div class="metade"><img src="{img}" alt="">'
+                        f'<p class="leg2"><span>nº {num[0]}</span> {escape(por[slug]["nome"])}</p></div>')
+        paginas.append(f'<section class="pg a4 dupla {fundo}">{metades}</section>')
+
     def secao(destaques, resto):
         fundos = ['', 'creme']
         for k, slug in enumerate(destaques):
-            unica(slug, fundos[k % 2])
+            if isinstance(slug, tuple):
+                dupla(slug, fundos[k % 2])
+            else:
+                unica(slug, fundos[k % 2])
         for k in range(0, len(resto), 4):
             quatro(resto[k:k + 4])
 
     bebe_todos = [s for s in BEBE if s in por]
-    mesa = [p['slug'] for p in lista if p['cat'] == 'mesa' and p['slug'] not in bebe_todos + DESTAQUE_MESA]
+    destaques_mesa = [x for d in DESTAQUE_MESA for x in (d if isinstance(d, tuple) else (d,))]
+    mesa = [p['slug'] for p in lista if p['cat'] == 'mesa' and p['slug'] not in bebe_todos + destaques_mesa]
     judaica = [p['slug'] for p in lista if p['cat'] == 'judaica' and p['slug'] not in DESTAQUE_CASA] + JUDAICA_EXTRA
     decor = [p['slug'] for p in lista if p['cat'] == 'decoracao' and p['slug'] not in bebe_todos + JUDAICA_EXTRA + DESTAQUE_CASA]
     parede = [p['slug'] for p in lista if p['cat'] in ('placas', 'sob-medida')]
