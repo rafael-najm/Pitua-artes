@@ -269,3 +269,25 @@ em { font-style: italic; }
 .dupla .metade + .metade { border-top: 0.3mm solid var(--line); }
 .dupla .leg2 { padding: 0 14mm; flex: 1; display: flex; align-items: center; font-family: var(--serif); font-size: 6.4mm; color: var(--azul); }
 .dupla .leg2 span { font-style: italic; color: var(--turquesa); margin-right: 3mm; }
+
+/* ———————————————————————————— etiqueta de preço 5 x 4,5 cm (+2 mm de sangria) ———————————————————————————— */
+.preco { width: 54mm; height: 49mm; background: var(--creme); }
+.preco .furo { top: 5.5mm; width: 4mm; height: 4mm; margin-left: -2mm; }
+.preco .logo { position: absolute; left: 50%; top: 13mm; width: 32mm; margin-left: -16mm; }
+.preco .linha { position: absolute; left: 8mm; right: 8mm; bottom: 9mm; border-bottom: 0.25mm solid rgb(23 75 131 / 0.45);
+  font-family: var(--serif); font-size: 3.6mm; color: var(--azul); padding-bottom: 0.6mm; }
+
+/* ———————————————————————————— cartão do Pix 10 x 14 cm (+2 mm de sangria) ———————————————————————————— */
+.pix { width: 104mm; height: 144mm; background: var(--creme); text-align: center; }
+.pix .logo { position: absolute; left: 50%; top: 11mm; width: 38mm; margin-left: -19mm; }
+.pix h2 { position: absolute; left: 0; right: 0; top: 30mm; font-family: var(--serif); font-weight: 300; font-size: 8.5mm; color: var(--azul); }
+.pix h2 em { color: var(--turquesa); }
+.pix .qrpix { position: absolute; left: 50%; top: 44mm; width: 66mm; margin-left: -33mm; background: #fff; border-radius: 3mm;
+  box-shadow: 0 0 0 0.3mm rgb(23 75 131 / 0.15); }
+.pix .qrpix svg { width: 100%; height: auto; display: block; }
+.pix .instrucao { position: absolute; left: 6mm; right: 6mm; top: 113mm; font-size: 2.8mm; line-height: 1.45; color: var(--ink-2); }
+.pix .favorecida { position: absolute; left: 6mm; right: 6mm; top: 123mm; font-family: var(--serif); font-size: 3.9mm; color: var(--azul); }
+.pix .favorecida span { display: block; font-family: var(--sans); font-size: 1.9mm; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.6mm; }
+.pix .obrigada { position: absolute; left: 0; right: 0; bottom: 0; height: 9mm; padding-top: 2.6mm; background: var(--azul);
+  color: var(--on-night); font-size: 2.6mm; letter-spacing: 0.08em; }

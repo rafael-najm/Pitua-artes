@@ -313,6 +313,28 @@ def folha(peca_html, larg, alt, cols, rows, espelhar=False, aviso=''):
     return f'<section class="pg folha">{itens}{marcas}<p class="aviso">{aviso}</p></section>'
 
 
+# ————————————————————————————————————————————————— etiqueta de preço (5 x 4,5 cm) e cartão do Pix
+
+def preco():
+    return f'''<section class="pg preco"><span class="furo"></span>
+      <img class="logo" src="{logo()}" alt="Pituá"><div class="linha"><span>R$</span></div></section>'''
+
+
+PIX = PASTA / 'pix.txt'   # o "Pix copia e cola" fica fora do git (tem a chave)
+FAVORECIDA = 'Nathaly Avigdor Madmoun Najm'
+
+
+def pix():
+    codigo = PIX.read_text(encoding='utf-8').strip()
+    svg = segno.make(codigo, error='m').svg_inline(dark='#111111', light='#ffffff', scale=10, border=4, omitsize=True)
+    return f'''<section class="pg pix"><img class="logo" src="{logo()}" alt="Pituá">
+      <h2>Pague com <em>Pix</em></h2>
+      <div class="qrpix">{svg}</div>
+      <p class="instrucao">Abra o app do seu banco › Pix › Ler QR Code<br>e digite o valor da peça</p>
+      <p class="favorecida"><span>Favorecida</span>{FAVORECIDA}</p>
+      <p class="obrigada">Obrigada! · @{INSTAGRAM}</p></section>'''
+
+
 # ————————————————————————————————————————————————— letreiros
 
 def banner():
@@ -386,3 +408,10 @@ if __name__ == '__main__':
     pdf('4-banner-60x90cm', [banner()], '600mm', '900mm')
     pdf('4-testeira-mesa-100x40cm', [testeira()], '1000mm', '400mm')
     pdf('4-display-mesa-A4', [mesa()], '210mm', '297mm')
+    pdf('5-etiqueta-preco-5x4,5cm-grafica', [preco()], '54mm', '49mm')
+    pdf('5-etiqueta-preco-folha-A4', [folha(preco(), 50, 45, 3, 6, aviso='18 etiquetas de 5 x 4,5 cm · imprima em 100%, sem ajustar à página')],
+        '210mm', '297mm')
+    if PIX.exists():
+        pdf('6-cartao-pix-10x14cm', [pix()], '104mm', '144mm')
+        pdf('6-cartao-pix-folha-A4', [folha(pix(), 100, 140, 1, 2, aviso='2 cartões Pix de 10 x 14 cm · imprima em 100% e plastifique')],
+            '210mm', '297mm')
