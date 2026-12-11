@@ -289,6 +289,25 @@ def cartao_verso():
       <div><div class="qrmini">{qr()}</div><p class="qrleg">Fale com a gente</p></div></div></section>'''
 
 
+def tag_unica():
+    """Tag só de frente: tudo num lado só."""
+    return f'''<section class="pg tag unica"><span class="furo"></span>
+      <img class="logo" src="{logo()}" alt="Pituá"><p class="assina">Pintado à mão</p>
+      <p class="eyebrow">Encomendas &amp; Oficinas</p>
+      <ul><li>@{INSTAGRAM}</li><li>{SITE}</li><li>{WHATSAPP_TXT}</li></ul>
+      <div class="qrmini">{qr()}</div>
+      <p class="obrigada">Obrigada por levar<br>um pedacinho da Pituá.</p></section>'''
+
+
+def cartao_unico():
+    """Cartão só de frente: logo, contatos e QR no mesmo lado."""
+    return f'''<section class="pg cartao unico"><div class="conteudo">
+      <div class="esq"><img class="logo" src="{logo()}" alt="Pituá"><p class="assina">Arte sob encomenda</p>
+      <ul><li><span>Instagram</span>@{INSTAGRAM}</li><li><span>Site</span>{SITE}</li><li><span>WhatsApp</span>{WHATSAPP_TXT}</li></ul></div>
+      <div class="dir"><p class="eyebrow">Encomendas<br>&amp; Oficinas</p><div class="qrmini">{qr()}</div><p class="qrleg">Nathaly · Pituá</p></div>
+      </div></section>'''
+
+
 def folha(peca_html, larg, alt, cols, rows, espelhar=False, aviso=''):
     """Folha A4 com várias cópias (larg x alt mm, já sem sangria) e marcas de corte. espelhar: para o verso."""
     gap = 0
@@ -405,6 +424,12 @@ if __name__ == '__main__':
     pdf('3-cartao-9x5cm-grafica', [cartao_frente(), cartao_verso()], '94mm', '54mm')
     pdf('3-cartao-folha-A4', [folha(cartao_frente(), 90, 50, 2, 5, aviso='Frente · 10 cartões de 9 x 5 cm · imprima em 100%'),
                               folha(cartao_verso(), 90, 50, 2, 5, espelhar=True, aviso='Verso · imprima no verso da mesma folha')], '210mm', '297mm')
+    pdf('2b-tag-so-frente-5x9cm-grafica', [tag_unica()], '54mm', '94mm')
+    pdf('2b-tag-so-frente-folha-A4', [folha(tag_unica(), 50, 90, 4, 3, aviso='12 tags de 5 x 9 cm, só frente · imprima em 100%, sem ajustar à página')],
+        '210mm', '297mm')
+    pdf('3b-cartao-so-frente-9x5cm-grafica', [cartao_unico()], '94mm', '54mm')
+    pdf('3b-cartao-so-frente-folha-A4', [folha(cartao_unico(), 90, 50, 2, 5, aviso='10 cartões de 9 x 5 cm, só frente · imprima em 100%')],
+        '210mm', '297mm')
     pdf('4-banner-60x90cm', [banner()], '600mm', '900mm')
     pdf('4-testeira-mesa-100x40cm', [testeira()], '1000mm', '400mm')
     pdf('4-display-mesa-A4', [mesa()], '210mm', '297mm')

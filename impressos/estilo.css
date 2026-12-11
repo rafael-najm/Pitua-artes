@@ -289,3 +289,26 @@ em { font-style: italic; }
   color: var(--muted); margin-bottom: 0.6mm; }
 .pix .obrigada { position: absolute; left: 0; right: 0; bottom: 0; height: 9mm; padding-top: 2.6mm; background: var(--azul);
   color: var(--on-night); font-size: 2.6mm; letter-spacing: 0.08em; }
+
+/* ———————————————————————————— tag e cartão só de frente ———————————————————————————— */
+.tag.unica { background: var(--creme); text-align: center; }
+.tag.unica .logo { position: absolute; left: 50%; top: 16mm; width: 34mm; margin-left: -17mm; }
+.tag.unica .assina { position: absolute; left: 0; right: 0; top: 33mm; font-family: var(--serif); font-style: italic; font-size: 4.2mm; color: var(--azul); }
+.tag.unica .eyebrow { position: absolute; left: 0; right: 0; top: 41mm; font-size: 2.1mm; }
+.tag.unica ul { position: absolute; left: 0; right: 0; top: 45mm; list-style: none; display: grid; gap: 0.6mm; font-size: 2.9mm; color: var(--ink); }
+.tag.unica .qrmini { position: absolute; left: 50%; top: 61.5mm; width: 17mm; margin-left: -8.5mm; background: #fff; padding: 1.2mm; border-radius: 1mm; }
+.tag.unica .qrmini svg { width: 100%; height: auto; display: block; }
+.tag.unica .obrigada { position: absolute; left: 4mm; right: 4mm; bottom: 7mm; font-size: 2.3mm; line-height: 1.35; color: var(--muted); }
+
+.cartao.unico { background: var(--creme); }
+.cartao.unico .conteudo { position: absolute; left: 7mm; right: 7mm; top: 6.5mm; bottom: 6.5mm; display: grid;
+  grid-template-columns: 1fr 21mm; gap: 5mm; align-items: center; }
+.cartao.unico .logo { width: 36mm; }
+.cartao.unico .assina { margin-top: 1.8mm; font-family: var(--serif); font-style: italic; font-size: 3.6mm; color: var(--azul); }
+.cartao.unico ul { list-style: none; margin-top: 3.2mm; padding-top: 2.6mm; border-top: 0.25mm solid var(--line); display: grid; gap: 1.2mm; font-size: 2.7mm; }
+.cartao.unico li span { display: inline-block; width: 14mm; font-size: 1.7mm; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.cartao.unico .dir { text-align: center; }
+.cartao.unico .eyebrow { font-size: 1.8mm; line-height: 1.35; margin-bottom: 1.6mm; }
+.cartao.unico .qrmini { background: #fff; padding: 1.2mm; border-radius: 1mm; }
+.cartao.unico .qrmini svg { width: 100%; height: auto; display: block; }
+.cartao.unico .qrleg { font-size: 1.8mm; margin-top: 1.4mm; color: var(--muted); }
