@@ -317,7 +317,7 @@ def folha(peca_html, larg, alt, cols, rows, espelhar=False, aviso=''):
 
 def preco():
     return f'''<section class="pg preco"><span class="furo"></span>
-      <img class="logo" src="{logo()}" alt="Pituá"><div class="linha"><span>R$</span></div></section>'''
+      <img class="logo" src="{logo()}" alt="Pituá"></section>'''
 
 
 PIX = PASTA / 'pix.txt'   # o "Pix copia e cola" fica fora do git (tem a chave)

@@ -274,8 +274,6 @@ em { font-style: italic; }
 .preco { width: 54mm; height: 49mm; background: var(--creme); }
 .preco .furo { top: 5.5mm; width: 4mm; height: 4mm; margin-left: -2mm; }
 .preco .logo { position: absolute; left: 50%; top: 13mm; width: 32mm; margin-left: -16mm; }
-.preco .linha { position: absolute; left: 8mm; right: 8mm; bottom: 9mm; border-bottom: 0.25mm solid rgb(23 75 131 / 0.45);
-  font-family: var(--serif); font-size: 3.6mm; color: var(--azul); padding-bottom: 0.6mm; }
 
 /* ———————————————————————————— cartão do Pix 10 x 14 cm (+2 mm de sangria) ———————————————————————————— */
 .pix { width: 104mm; height: 144mm; background: var(--creme); text-align: center; }
