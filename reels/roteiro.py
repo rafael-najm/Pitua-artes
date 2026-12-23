@@ -281,4 +281,44 @@ REELS = {
                 'chamada': 'Encomende pelo link na bio', 'dur': 3.5},
         'capa': 1.2,
     },
+    'tacas-iniciais': {
+        # Encomenda: taças com iniciais de florzinhas (pasta Produção/taça letras).
+        'arquivo': '21-tacas-com-iniciais',
+        'cor': 'eq=contrast=1.06:saturation=1.1:brightness=0.01',
+        'xf': 0.35,
+        'cenas': [
+            ('P8267', 0.2, 5.6, 1.0),   # as taças na mesa
+            ('P8268', 3.0, 5.2, 1.0),   # taça B na mão
+            ('P8269', 0.2, 3.2, 1.0),   # taça R
+            ('P8270', 0.3, 4.2, 1.0),   # taça M
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.2, 'dur': 4.6, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Feito sob encomenda',
+             'titulo': 'Uma taça para<br><em>cada inicial.</em>'},
+            {'cena': 1, 'mais': 0.6, 'dur': 4.4, 'pos': 'baixo', 'tam': 'm',
+             'titulo': 'Letras de florzinhas,<br><em>pintadas à mão.</em>'},
+        ],
+        'fim': {'titulo': 'Sua ideia,<br><em>pintada à mão.</em>', 'texto': 'Peças personalizadas sob encomenda.',
+                'chamada': 'Encomende pelo link na bio', 'dur': 3.4},
+        'capa': 1.5,
+    },
+    'lata-sardinha': {
+        # Encomenda: lata de sardinha de porcelana (pasta Produção/lata sardinha).
+        'arquivo': '22-lata-de-sardinha',
+        'cor': 'eq=contrast=1.06:saturation=1.1:brightness=0.01',
+        'xf': 0.35,
+        'cenas': [
+            ('P8263', 0.0, 6.4, 1.0),   # a lata pronta, a câmera se aproxima
+            ('P8050', 0.2, 2.6, 0.8),   # a tampa na bancada, entre os pincéis
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.2, 'dur': 3.0, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Feito sob encomenda',
+             'titulo': 'Parece uma<br><em>lata de sardinha…</em>'},
+            {'cena': 0, 'mais': 3.5, 'dur': 5.4, 'pos': 'baixo', 'tam': 'm',
+             'titulo': '…mas é porcelana<br><em>pintada à mão.</em>'},
+        ],
+        'fim': {'titulo': 'Do jeitinho<br><em>que você imaginou.</em>', 'texto': 'Peças personalizadas sob encomenda.',
+                'chamada': 'Encomende pelo link na bio', 'dur': 3.4},
+        'capa': 4.0,
+    },
 }
