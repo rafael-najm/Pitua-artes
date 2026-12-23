@@ -272,7 +272,7 @@ REELS = {
             {'cena': 0, 'mais': 0.1, 'dur': 3.4, 'pos': 'centro', 'titulo': 'Porcelana<br>ou <em>cerâmica?</em>'},
             {'cena': 1, 'dur': 7.4, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Cerâmica', 'titulo': 'Argila comum,<br><em>porosa.</em>'},
             {'cena': 3, 'dur': 7.2, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Cerâmica esmaltada', 'titulo': 'Cerâmica com uma<br><em>camada de vidro.</em>'},
-            {'cena': 5, 'dur': 6.9, 'pos': 'baixo', 'tam': 'm', 'eyebrow': 'Na Pituá', 'titulo': 'Pintada com a<br><em>técnica do vidro.</em>'},
+            {'cena': 5, 'dur': 6.9, 'pos': 'baixo', 'tam': 'm', 'eyebrow': 'Na Pituá', 'titulo': 'Pintada com<br><em>tinta de porcelana.</em>'},
             {'cena': 8, 'dur': 8.9, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Porcelana', 'titulo': 'Caulim queimado a<br><em>mais de 1.200 °C.</em>'},
             {'cena': 10, 'dur': 5.1, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Na Pituá', 'titulo': 'Pigmentos que<br><em>voltam ao forno.</em>'},
             {'cena': 11, 'dur': 6.9, 'pos': 'baixo', 'tam': 'm', 'titulo': 'Pintadas à mão,<br><em>nenhuma igual a outra.</em>'},
