@@ -33,6 +33,8 @@ const joia = (cor: string, nome: string, desc: string): Produto => ({
 });
 
 export const produtos: Produto[] = [
+  { slug: 'mezuza-hamsa-olho-grego', nome: 'Mezuzá Hamsá Olho Grego', grupo: 'porcelana', preco: 299.9,
+    descricao: 'Mezuzá de porcelana pintada à mão, com hamsá de olhos gregos sobre fundo dourado.' },
   joia('listra-coral', 'Listra Coral', 'Pinceladas coral e filetes de ouro.'),
   joia('listra-turquesa', 'Listra Turquesa', 'Pinceladas turquesa e filetes de ouro.'),
   joia('listra-roxo', 'Listra Roxo', 'Pinceladas roxas e filetes de ouro.'),
@@ -43,8 +45,6 @@ export const produtos: Produto[] = [
   joia('folhagem', 'Folhagem', 'Dois ramos verdes, com pontos e filetes de ouro.'),
   joia('arabescos', 'Arabescos', 'Arabescos em relevo de ouro.'),
   joia('flor', 'Flor', 'Uma flor magenta no centro e borda de pétalas e traços dourados.'),
-  { slug: 'mezuza-hamsa-olho-grego', nome: 'Mezuzá Hamsá Olho Grego', grupo: 'porcelana', preco: 299.9,
-    descricao: 'Mezuzá de porcelana pintada à mão, com hamsá de olhos gregos sobre fundo dourado.' },
 
   { slug: 'prato-de-vidro-paisley-em-relevo', nome: 'Prato de Vidro Paisley em Relevo', grupo: 'vidro', preco: 199.9,
     descricao: 'Vidro transparente pintado à mão, com paisleys coloridos e arabescos de ouro em relevo.' },
