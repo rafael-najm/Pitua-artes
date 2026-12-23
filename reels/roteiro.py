@@ -246,4 +246,39 @@ REELS = {
         'fim': FIM_KIDS,
         'capa': 1.0,
     },
+    'porcelana-ceramica': {
+        # Vídeos da pasta Produção/porcelana x ceramica e fotos do acervo. Feito para a Nathaly narrar por cima.
+        'arquivo': '20-porcelana-ou-ceramica',
+        'cor': 'eq=contrast=1.06:saturation=1.08:brightness=0.01',
+        'xf': 0.35,
+        'cenas': [
+            ('P8036', 0.1, 3.8, 1.0),    # 0 prateleira de cerâmica esmaltada
+            ('P8038', 0.2, 4.6, 1.0),    # 1 prateleira de cerâmica
+            ('P8040', 0.3, 3.6, 1.0),    # 2 xícara de cerâmica na mão
+            ('P8035', 0.0, 4.2, 1.0),    # 3 boleiras de cerâmica esmaltada
+            ('P8037', 0.2, 3.8, 1.0),    # 4 tigela esmaltada na mão
+            ('A-cachepos-magnolia', 0, 2.7, 1.0),          # 5
+            ('A-banquetas-jardim-oriental', 0, 2.7, 1.0),  # 6
+            ('A-jardineira-mata-atlantica', 0, 2.7, 1.0),  # 7
+            ('P8033', 0.3, 4.6, 1.0),    # 8 prateleira de porcelana
+            ('P8034', 1.0, 5.2, 1.0),    # 9 xícara de porcelana na mão
+            ('P8046', 0.5, 5.8, 1.0),    # 10 tintas em pó
+            ('A-relogio-imari', 0, 2.2, 1.0),    # 11
+            ('A-jarra-gladiolos', 0, 2.2, 1.0),  # 12
+            ('A-vaso-rouen', 0, 2.2, 1.0),       # 13
+            ('A-elefante-real', 0, 2.2, 1.0),    # 14
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 3.4, 'pos': 'centro', 'titulo': 'Porcelana<br>ou <em>cerâmica?</em>'},
+            {'cena': 1, 'dur': 7.4, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Cerâmica', 'titulo': 'Argila comum,<br><em>porosa.</em>'},
+            {'cena': 3, 'dur': 7.2, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Cerâmica esmaltada', 'titulo': 'Cerâmica com uma<br><em>camada de vidro.</em>'},
+            {'cena': 5, 'dur': 6.9, 'pos': 'baixo', 'tam': 'm', 'eyebrow': 'Na Pituá', 'titulo': 'Pintada com a<br><em>técnica do vidro.</em>'},
+            {'cena': 8, 'dur': 8.9, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Porcelana', 'titulo': 'Caulim queimado a<br><em>mais de 1.200 °C.</em>'},
+            {'cena': 10, 'dur': 5.1, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Na Pituá', 'titulo': 'Pigmentos que<br><em>voltam ao forno.</em>'},
+            {'cena': 11, 'dur': 6.9, 'pos': 'baixo', 'tam': 'm', 'titulo': 'Pintadas à mão,<br><em>nenhuma igual a outra.</em>'},
+        ],
+        'fim': {'titulo': 'Arte<br><em>sob encomenda.</em>', 'texto': 'Porcelana e cerâmica pintadas à mão.',
+                'chamada': 'Encomende pelo link na bio', 'dur': 3.5},
+        'capa': 1.2,
+    },
 }
