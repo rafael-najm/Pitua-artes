@@ -46,8 +46,8 @@ export const produtos: Produto[] = [
   joia('arabescos', 'Arabescos', 'Arabescos em relevo de ouro.'),
   joia('flor', 'Flor', 'Uma flor magenta no centro e borda de pétalas e traços dourados.'),
 
-  { slug: 'prato-de-vidro-paisley-em-relevo', nome: 'Prato de Vidro Paisley em Relevo', grupo: 'vidro', preco: 199.9,
-    descricao: 'Vidro transparente pintado à mão, com paisleys coloridos e arabescos de ouro em relevo.' },
+  { slug: 'prato-de-vidro-paisley-em-relevo', nome: 'Prato de Bolo de Vidro Paisley em Relevo', grupo: 'vidro', preco: 199.9,
+    descricao: 'Prato de bolo de vidro transparente, pintado à mão, com paisleys coloridos e arabescos de ouro em relevo.' },
 
   { slug: 'prato-sobremesa-vidro-floral-turquesa', nome: 'Pratos de Sobremesa Floral Turquesa', grupo: 'decoupage', unidades: 4, preco: 129.9,
     descricao: 'Pratos de sobremesa de vidro em decoupage: hibiscos coloridos sobre fundo turquesa.' },
