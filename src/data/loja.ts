@@ -51,6 +51,8 @@ export const produtos: Produto[] = [
     descricao: 'Jogo com 4 pratos de sobremesa de vidro em decoupage: hibiscos coloridos sobre fundo turquesa.' },
   { slug: 'prato-sobremesa-vidro-floral', nome: 'Pratos de Sobremesa Floral', grupo: 'decoupage', preco: 129.9,
     descricao: 'Jogo com 4 pratos de sobremesa de vidro em decoupage: flores coral com detalhes dourados.' },
+  { slug: 'prato-sobremesa-vidro-arabescos', nome: 'Pratos de Sobremesa Arabescos', grupo: 'decoupage', preco: 129.9,
+    descricao: 'Jogo com 4 pratos de sobremesa de vidro em decoupage: arabescos claros, dois em coral e dois em verde.' },
   { slug: 'jogo-americano-madeira-dupla-face', nome: 'Jogo Americano de Madeira Dupla Face', grupo: 'decoupage', preco: 199.9,
     descricao: 'Jogo com 4 peças de madeira em decoupage, dupla face: azulejo azul de um lado e flores azuis sobre amarelo do outro.' },
   { slug: 'jogo-americano-flor-turquesa', nome: 'Jogo Americano Flor Turquesa', grupo: 'decoupage', preco: 159.9,
