@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { type Produto, precoTxt } from '../data/loja';
+import { type Produto, precoTxt, unidadesTxt } from '../data/loja';
 import { fotosLoja } from '../lib/fotos';
 import { u } from '../lib/url';
 
@@ -22,6 +22,7 @@ const widths = [360, 480, 720, 960];
   </div>
   <div class="card-meta">
     <h3 class="card-name">{produto.nome}</h3>
+    {produto.unidades && <p class="card-qtd">{unidadesTxt(produto)}</p>}
     <p class:list={['card-preco', { consulte: !produto.preco }]}>{precoTxt(produto)}</p>
   </div>
 </a>
@@ -74,6 +75,12 @@ const widths = [360, 480, 720, 960];
     font-weight: 350;
     line-height: 1.2;
     letter-spacing: -0.01em;
+  }
+  .card-qtd {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   .card-preco {
     font-size: 0.95rem;

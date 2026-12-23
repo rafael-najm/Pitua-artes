@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProdutoCard from '../../components/ProdutoCard.astro';
-import { produtos, grupos, precoTxt, type Produto } from '../../data/loja';
+import { produtos, grupos, precoTxt, unidadesTxt, type Produto } from '../../data/loja';
 import { fotosLoja } from '../../lib/fotos';
 import { linkWhatsapp } from '../../data/site';
 import { u } from '../../lib/url';
@@ -16,9 +16,10 @@ interface Props {
 const { produto } = Astro.props;
 const fotos = fotosLoja(produto.slug);
 const url = new URL(Astro.url.pathname, Astro.site).href;
+const qtd = produto.unidades ? `, ${produto.unidades} unidades` : '';
 const preco = produto.preco ? ` (${precoTxt(produto)})` : '';
 // O link da peça vai na mensagem: o WhatsApp mostra a foto dela na conversa.
-const zap = linkWhatsapp(`Olá! Quero esta peça da Loja Pituá: ${produto.nome}${preco}.\n${url}`);
+const zap = linkWhatsapp(`Olá! Quero esta peça da Loja Pituá: ${produto.nome}${qtd}${preco}.\n${url}`);
 const mesmas = produtos.filter((p) => p.grupo === produto.grupo && p.slug !== produto.slug);
 const outras = produtos.filter((p) => p.grupo !== produto.grupo);
 const relacionadas = [...mesmas, ...outras].slice(0, 4);
@@ -52,6 +53,7 @@ const relacionadas = [...mesmas, ...outras].slice(0, 4);
     <div class="info">
       <p class="eyebrow">{grupos[produto.grupo].nome}</p>
       <h1 class="nome">{produto.nome}</h1>
+      {produto.unidades && <p class="qtd">{unidadesTxt(produto)}</p>}
       <p class:list={['preco', { consulte: !produto.preco }]}>{precoTxt(produto)}</p>
       <p class="desc">{produto.descricao}</p>
       <p class="unica">Cada peça é feita à mão, uma a uma, e nenhuma é igual a outra.</p>
@@ -117,6 +119,13 @@ const relacionadas = [...mesmas, ...outras].slice(0, 4);
     font-weight: 300;
     line-height: 1.05;
     letter-spacing: -0.02em;
+  }
+  .qtd {
+    margin-top: -0.6rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
   .preco {
     font-size: 1.5rem;

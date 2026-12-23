@@ -19,6 +19,8 @@ export interface Produto {
   grupo: Grupo;
   descricao: string;
   preco: number;
+  /** Quantas peças vêm no jogo (aparece em letra menor abaixo do nome). */
+  unidades?: number;
   vendido?: boolean;
 }
 
@@ -47,21 +49,23 @@ export const produtos: Produto[] = [
   { slug: 'prato-de-vidro-paisley-em-relevo', nome: 'Prato de Vidro Paisley em Relevo', grupo: 'vidro', preco: 199.9,
     descricao: 'Vidro transparente pintado à mão, com paisleys coloridos e arabescos de ouro em relevo.' },
 
-  { slug: 'prato-sobremesa-vidro-floral-turquesa', nome: 'Pratos de Sobremesa Floral Turquesa', grupo: 'decoupage', preco: 129.9,
-    descricao: 'Jogo com 4 pratos de sobremesa de vidro em decoupage: hibiscos coloridos sobre fundo turquesa.' },
-  { slug: 'prato-sobremesa-vidro-floral', nome: 'Pratos de Sobremesa Floral', grupo: 'decoupage', preco: 129.9,
-    descricao: 'Jogo com 4 pratos de sobremesa de vidro em decoupage: flores coral com detalhes dourados.' },
-  { slug: 'prato-sobremesa-vidro-arabescos', nome: 'Pratos de Sobremesa Arabescos', grupo: 'decoupage', preco: 129.9,
-    descricao: 'Jogo com 4 pratos de sobremesa de vidro em decoupage: arabescos claros, dois em coral e dois em verde.' },
-  { slug: 'jogo-americano-madeira-dupla-face', nome: 'Jogo Americano de Madeira Dupla Face', grupo: 'decoupage', preco: 199.9,
-    descricao: 'Jogo com 4 peças de madeira em decoupage, dupla face: azulejo azul de um lado e flores azuis sobre amarelo do outro.' },
-  { slug: 'jogo-americano-flor-turquesa', nome: 'Jogo Americano Flor Turquesa', grupo: 'decoupage', preco: 159.9,
-    descricao: 'Jogo com 4 jogos americanos de fibra em decoupage, com hibiscos contornados de turquesa.' },
-  { slug: 'jogo-americano-floral', nome: 'Jogo Americano Floral', grupo: 'decoupage', preco: 159.9,
-    descricao: 'Jogo com 4 jogos americanos de fibra em decoupage, com flores amarelas e vermelhas.' },
-  { slug: 'jogo-americano-love', nome: 'Jogo Americano Love', grupo: 'decoupage', preco: 159.9,
-    descricao: 'Jogo com 4 jogos americanos de fibra em decoupage, com florzinhas e “love” em dourado.' },
+  { slug: 'prato-sobremesa-vidro-floral-turquesa', nome: 'Pratos de Sobremesa Floral Turquesa', grupo: 'decoupage', unidades: 4, preco: 129.9,
+    descricao: 'Pratos de sobremesa de vidro em decoupage: hibiscos coloridos sobre fundo turquesa.' },
+  { slug: 'prato-sobremesa-vidro-floral', nome: 'Pratos de Sobremesa Floral', grupo: 'decoupage', unidades: 4, preco: 129.9,
+    descricao: 'Pratos de sobremesa de vidro em decoupage: flores coral com detalhes dourados.' },
+  { slug: 'prato-sobremesa-vidro-arabescos', nome: 'Pratos de Sobremesa Arabescos', grupo: 'decoupage', unidades: 4, preco: 129.9,
+    descricao: 'Pratos de sobremesa de vidro em decoupage: arabescos claros, dois em coral e dois em verde.' },
+  { slug: 'jogo-americano-madeira-dupla-face', nome: 'Jogo Americano de Madeira Dupla Face', grupo: 'decoupage', unidades: 4, preco: 199.9,
+    descricao: 'Jogo americano de madeira em decoupage, dupla face: azulejo azul de um lado e flores azuis sobre amarelo do outro.' },
+  { slug: 'jogo-americano-flor-turquesa', nome: 'Jogo Americano Flor Turquesa', grupo: 'decoupage', unidades: 4, preco: 159.9,
+    descricao: 'Jogo americano de fibra em decoupage, com hibiscos contornados de turquesa.' },
+  { slug: 'jogo-americano-floral', nome: 'Jogo Americano Floral', grupo: 'decoupage', unidades: 4, preco: 159.9,
+    descricao: 'Jogo americano de fibra em decoupage, com flores amarelas e vermelhas.' },
+  { slug: 'jogo-americano-love', nome: 'Jogo Americano Love', grupo: 'decoupage', unidades: 4, preco: 159.9,
+    descricao: 'Jogo americano de fibra em decoupage, com florzinhas e “love” em dourado.' },
 ];
+
+export const unidadesTxt = (p: Produto) => (p.unidades ? `Jogo com ${p.unidades} unidades` : '');
 
 export const precoTxt = (p: Produto) =>
   p.preco ? p.preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'Consulte o valor';
