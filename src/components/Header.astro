@@ -10,6 +10,7 @@ interface Props {
 const { atual = '' } = Astro.props;
 
 const nav: { href: string; label: string; curto?: string }[] = [
+  { href: '/loja/', label: 'Loja' },
   { href: '/acervo/', label: 'Acervo' },
   { href: '/oficinas/', label: 'Oficinas' },
   { href: '/encomendas/', label: 'Encomendas' },
@@ -20,6 +21,11 @@ const ativo = (href: string) => atual.startsWith(href);
 
 <header class="hdr" data-hdr>
   <div class="hdr-in wrap">
+    <a class="wordmark" href={u('/')} aria-label={`${site.nome} — página inicial`}>
+      <Image src={logo} alt={site.nome} widths={[100, 150, 200, 300]} sizes="110px" class="wm-logo" loading="eager" />
+      <span class="wm-sub">{site.assinatura}</span>
+    </a>
+
     <nav class="hdr-nav" aria-label="Principal">
       {
         nav.map((i) => (
@@ -36,11 +42,6 @@ const ativo = (href: string) => atual.startsWith(href);
         ))
       }
     </nav>
-
-    <a class="wordmark" href={u('/')} aria-label={`${site.nome} — página inicial`}>
-      <Image src={logo} alt={site.nome} widths={[100, 150, 200, 300]} sizes="110px" class="wm-logo" loading="eager" />
-      <span class="wm-sub">{site.assinatura}</span>
-    </a>
 
     <div class="hdr-end">
       <a class="hdr-status status" href={u('/encomendas/')}>Encomendas abertas</a>
@@ -84,9 +85,9 @@ const ativo = (href: string) => atual.startsWith(href);
   .hdr-in {
     height: var(--header-h);
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 1rem;
+    gap: clamp(1.5rem, 3.5vw, 3.5rem);
   }
   .hdr-nav {
     display: flex;
@@ -98,8 +99,8 @@ const ativo = (href: string) => atual.startsWith(href);
   .lbl-curto {
     display: none;
   }
-  /* Entre o tablet e o notebook pequeno, o nome completo empurra o logo do centro */
-  @media (max-width: 1299px) {
+  /* Em telas menores, "Eventos & Brindes" vira "Eventos" para caber tudo numa linha */
+  @media (max-width: 1199px) {
     .lbl-longo {
       display: none;
     }
@@ -124,6 +125,7 @@ const ativo = (href: string) => atual.startsWith(href);
   .wordmark {
     display: grid;
     justify-items: center;
+    justify-self: start;
     line-height: 1;
     gap: 0.3rem;
   }
@@ -211,6 +213,9 @@ const ativo = (href: string) => atual.startsWith(href);
   .menu-nav a:nth-child(5) {
     animation-delay: 0.2s;
   }
+  .menu-nav a:nth-child(6) {
+    animation-delay: 0.25s;
+  }
   @keyframes menu-in {
     from {
       opacity: 0;
@@ -234,6 +239,10 @@ const ativo = (href: string) => atual.startsWith(href);
     }
     .wordmark {
       justify-items: start;
+      grid-column: 1;
+    }
+    .hdr-end {
+      grid-column: 2;
     }
     .wordmark :global(.wm-logo) {
       height: 36px;

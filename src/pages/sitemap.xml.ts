@@ -1,16 +1,19 @@
 import type { APIRoute } from 'astro';
 import { pecas } from '../data/pecas';
 import { personalizaveis } from '../data/personalizar';
+import { produtos } from '../data/loja';
 
 export const GET: APIRoute = ({ site }) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   const caminhos = [
     '/',
+    '/loja/',
     '/acervo/',
     '/oficinas/',
     '/encomendas/',
     '/eventos/',
     ...pecas.map((p) => `/acervo/${p.slug}/`),
+    ...produtos.map((p) => `/loja/${p.slug}/`),
     ...personalizaveis.map((p) => `/encomendas/${p.slug}/`),
   ];
   const urls = caminhos.map((c) => `  <url><loc>${new URL(base + c, site)}</loc></url>`).join('\n');

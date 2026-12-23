@@ -1,0 +1,168 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProdutoCard from '../../components/ProdutoCard.astro';
+import { produtos, grupos, type Grupo } from '../../data/loja';
+import { fotosLoja } from '../../lib/fotos';
+import { linkWhatsapp } from '../../data/site';
+
+const secoes = (Object.keys(grupos) as Grupo[])
+  .map((g) => ({ g, itens: produtos.filter((p) => p.grupo === g) }))
+  .filter((s) => s.itens.length);
+---
+
+<Base
+  titulo="Loja"
+  descricao="Peças prontas, pintadas à mão pela Pituá. Escolha a sua e finalize a compra pelo WhatsApp."
+  imagem={fotosLoja('joia-do-dia-limao-siciliano')[0]}
+>
+  <section class="loja-head wrap">
+    <p class="eyebrow" data-reveal>Loja · {produtos.length} peças prontas</p>
+    <h1 class="display" data-reveal style="--delay:.06s">Loja</h1>
+    <p class="lede" data-reveal style="--delay:.12s">
+      Peças prontas para levar para casa. Cada uma é feita à mão, uma a uma, e nenhuma é igual a outra. Escolha a sua e
+      fale com a gente pelo WhatsApp: a foto da peça já vai junto na mensagem.
+    </p>
+  </section>
+
+  <nav class="atalhos-bar" aria-label="Tipos de arte">
+    <div class="wrap atalhos">
+      {secoes.map((s) => <a href={`#${s.g}`}>{grupos[s.g].nome} <span>{s.itens.length}</span></a>)}
+    </div>
+  </nav>
+
+  <div class="wrap loja-corpo">
+    {
+      secoes.map((s, n) => (
+        <section class="grupo" id={s.g} aria-labelledby={`t-${s.g}`}>
+          <header class="grupo-head">
+            <h2 id={`t-${s.g}`}>{grupos[s.g].nome}</h2>
+            <p>{grupos[s.g].texto}</p>
+          </header>
+          <div class="grade">
+            {s.itens.map((p, i) => (
+              <ProdutoCard produto={p} eager={n === 0 && i < 4} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+
+    <aside class="loja-cta">
+      <p class="loja-cta-txt">Não achou a peça certa? A gente pinta uma só para você.</p>
+      <a class="btn" href={linkWhatsapp('Olá! Vi a Loja da Pituá e queria saber mais sobre as peças.')} target="_blank" rel="noopener">
+        Conversar no WhatsApp
+      </a>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .loja-head {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: clamp(2.5rem, 4.8vw, 4.25rem);
+    padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .loja-head .lede {
+    max-width: 30em;
+  }
+  .atalhos-bar {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-block: 1px solid var(--line);
+  }
+  .atalhos {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-block: 0.9rem;
+    scrollbar-width: none;
+  }
+  .atalhos::-webkit-scrollbar {
+    display: none;
+  }
+  .atalhos a {
+    flex: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: border-color 0.3s var(--ease);
+  }
+  .atalhos a:hover {
+    border-color: var(--accent);
+  }
+  .atalhos a span {
+    color: var(--muted);
+    margin-left: 0.3rem;
+    letter-spacing: 0;
+  }
+  .loja-corpo {
+    padding-bottom: clamp(3.5rem, 6vw, 4.75rem);
+  }
+  .grupo {
+    padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
+    scroll-margin-top: calc(var(--header-h) + 4rem);
+  }
+  .grupo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .grupo-head h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .grupo-head p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2.25rem, 3.4vw, 3rem) clamp(1rem, 2vw, 1.75rem);
+  }
+  .loja-cta {
+    margin-top: clamp(3.5rem, 5.4vw, 4.75rem);
+    padding-top: clamp(2rem, 3.6vw, 3rem);
+    border-top: 1px solid var(--line);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .loja-cta-txt {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 16em;
+  }
+  @media (max-width: 1100px) {
+    .grade {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 0.75rem;
+    }
+  }
+</style>

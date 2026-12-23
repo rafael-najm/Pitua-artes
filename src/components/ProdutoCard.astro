@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import { type Produto, precoTxt } from '../data/loja';
+import { fotosLoja } from '../lib/fotos';
+import { u } from '../lib/url';
+
+interface Props {
+  produto: Produto;
+  eager?: boolean;
+}
+const { produto, eager = false } = Astro.props;
+const [capa, segunda] = fotosLoja(produto.slug);
+const sizes = '(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 25vw';
+const widths = [360, 480, 720, 960];
+---
+
+<a class="card" href={u(`/loja/${produto.slug}/`)}>
+  <div class="card-media frame">
+    <Image src={capa} alt={produto.nome} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} class="card-img" />
+    {segunda && <Image src={segunda} alt="" widths={widths} sizes={sizes} loading="lazy" class="card-img card-img--alt" />}
+    {produto.vendido && <span class="card-flag">Vendido</span>}
+  </div>
+  <div class="card-meta">
+    <h3 class="card-name">{produto.nome}</h3>
+    <p class:list={['card-preco', { consulte: !produto.preco }]}>{precoTxt(produto)}</p>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .card-media {
+    aspect-ratio: 4 / 5;
+  }
+  .card-media :global(.card-img) {
+    position: absolute;
+    inset: 0;
+    transition:
+      opacity 0.8s var(--ease),
+      transform 1.4s var(--ease);
+  }
+  .card-media :global(.card-img--alt) {
+    opacity: 0;
+  }
+  @media (hover: hover) {
+    .card:hover :global(.card-img) {
+      transform: scale(1.03);
+    }
+    .card:hover :global(.card-img--alt) {
+      opacity: 1;
+    }
+  }
+  .card-flag {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    background: var(--grafite);
+    color: var(--paper);
+    padding: 0.35rem 0.6rem;
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .card-meta {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .card-name {
+    font-size: 1.25rem;
+    font-weight: 350;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .card-preco {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--brand);
+  }
+  .card-preco.consulte {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (max-width: 700px) {
+    .card {
+      gap: 0.7rem;
+    }
+    .card-name {
+      font-size: 1.05rem;
+    }
+  }
+</style>

@@ -21,6 +21,8 @@ export const site = {
 /** Nome da página, para indicar a origem na mensagem do WhatsApp. */
 export function paginaDe(caminho: string): string {
   const c = caminho.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '');
+  if (c.startsWith('/loja/') && c.length > '/loja/'.length) return 'Peça da loja';
+  if (c.startsWith('/loja')) return 'Loja';
   if (c.startsWith('/oficinas')) return 'Oficinas';
   if (c.startsWith('/eventos')) return 'Eventos';
   if (c.startsWith('/encomendas/') && c.length > '/encomendas/'.length) return 'Peça para personalizar';

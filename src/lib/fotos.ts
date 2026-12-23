@@ -34,3 +34,15 @@ export function editorial(nome: string): ImageMetadata {
   if (!chave) throw new Error(`Foto editorial não encontrada: ${nome}`);
   return editoriais[chave].default;
 }
+
+const loja = import.meta.glob<{ default: ImageMetadata }>('/src/assets/loja/*/*.{jpg,jpeg,png,webp}', { eager: true });
+
+/** Fotos de um produto da Loja, na ordem dos nomes dos arquivos. */
+export function fotosLoja(slug: string): ImageMetadata[] {
+  const fotos = Object.keys(loja)
+    .filter((c) => c.split('/').at(-2) === slug)
+    .sort()
+    .map((c) => loja[c].default);
+  if (!fotos.length) throw new Error(`Nenhuma foto encontrada em src/assets/loja/${slug}/`);
+  return fotos;
+}

@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProdutoCard from '../../components/ProdutoCard.astro';
+import { produtos, grupos, precoTxt, type Produto } from '../../data/loja';
+import { fotosLoja } from '../../lib/fotos';
+import { linkWhatsapp } from '../../data/site';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return produtos.map((produto) => ({ params: { slug: produto.slug }, props: { produto } }));
+}
+interface Props {
+  produto: Produto;
+}
+const { produto } = Astro.props;
+const fotos = fotosLoja(produto.slug);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const preco = produto.preco ? ` (${precoTxt(produto)})` : '';
+// O link da peça vai na mensagem: o WhatsApp mostra a foto dela na conversa.
+const zap = linkWhatsapp(`Olá! Quero esta peça da Loja Pituá: ${produto.nome}${preco}.\n${url}`);
+const mesmas = produtos.filter((p) => p.grupo === produto.grupo && p.slug !== produto.slug);
+const outras = produtos.filter((p) => p.grupo !== produto.grupo);
+const relacionadas = [...mesmas, ...outras].slice(0, 4);
+---
+
+<Base titulo={produto.nome} descricao={`${produto.nome} · ${precoTxt(produto)}. ${produto.descricao}`} imagem={fotos[0]}>
+  <nav class="crumbs wrap" aria-label="Você está em">
+    <a href={u('/loja/')}>Loja</a>
+    <span aria-hidden="true">/</span>
+    <a href={u(`/loja/#${produto.grupo}`)}>{grupos[produto.grupo].nome}</a>
+  </nav>
+
+  <article class="prod wrap">
+    <div class="fotos">
+      {
+        fotos.map((f, i) => (
+          <div class="frame foto">
+            <Image
+              src={f}
+              alt={i === 0 ? produto.nome : `${produto.nome}, foto ${i + 1}`}
+              widths={[480, 720, 960, 1280]}
+              sizes="(max-width: 900px) 92vw, 50vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
+            />
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="info">
+      <p class="eyebrow">{grupos[produto.grupo].nome}</p>
+      <h1 class="nome">{produto.nome}</h1>
+      <p class:list={['preco', { consulte: !produto.preco }]}>{precoTxt(produto)}</p>
+      <p class="desc">{produto.descricao}</p>
+      <p class="unica">Cada peça é feita à mão, uma a uma, e nenhuma é igual a outra.</p>
+      {
+        produto.vendido ? (
+          <p class="vendido">Esta peça já foi vendida, mas podemos pintar uma parecida para você.</p>
+        ) : null
+      }
+      <a class="btn btn--block" href={zap} target="_blank" rel="noopener">
+        {produto.vendido ? 'Encomendar uma parecida' : 'Quero esta peça'}
+      </a>
+      <p class="nota">
+        Você fala direto com a artista pelo WhatsApp. A mensagem já vai com a foto da peça, e a gente combina o pagamento e a
+        entrega por lá.
+      </p>
+    </div>
+  </article>
+
+  <section class="wrap mais">
+    <h2>Veja também</h2>
+    <div class="grade">{relacionadas.map((p) => <ProdutoCard produto={p} />)}</div>
+  </section>
+</Base>
+
+<style>
+  .crumbs {
+    display: flex;
+    gap: 0.6rem;
+    padding-top: 1.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .crumbs a:hover {
+    color: var(--ink);
+  }
+  .prod {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-top: 1.5rem;
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .fotos {
+    display: grid;
+    gap: 1rem;
+  }
+  .foto {
+    aspect-ratio: 4 / 5;
+  }
+  .info {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+  .nome {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .preco {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--brand);
+  }
+  .preco.consulte {
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .desc {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 30em;
+  }
+  .unica {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--brand);
+    max-width: 26em;
+  }
+  .vendido {
+    color: var(--muted);
+  }
+  .btn--block {
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 0.5rem;
+  }
+  .nota {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--muted);
+    max-width: 26em;
+  }
+  .mais {
+    padding-bottom: clamp(3.5rem, 6vw, 4.75rem);
+    border-top: 1px solid var(--line);
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+  .mais h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem clamp(1rem, 2vw, 1.75rem);
+  }
+  @media (max-width: 900px) {
+    .prod {
+      grid-template-columns: 1fr;
+    }
+    .info {
+      position: static;
+    }
+    .grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 0.75rem;
+    }
+  }
+</style>
