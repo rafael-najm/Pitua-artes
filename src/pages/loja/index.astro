@@ -16,11 +16,9 @@ const secoes = (Object.keys(grupos) as Grupo[])
   imagem={fotosLoja('joia-do-dia-limao-siciliano')[0]}
 >
   <section class="loja-head wrap">
-    <p class="eyebrow" data-reveal>Loja · {produtos.length} peças prontas</p>
-    <h1 class="display" data-reveal style="--delay:.06s">Loja</h1>
-    <p class="lede" data-reveal style="--delay:.12s">
-      Peças prontas para levar para casa. Cada uma é feita à mão, uma a uma, e nenhuma é igual a outra. Escolha a sua e
-      fale com a gente pelo WhatsApp: a foto da peça já vai junto na mensagem.
+    <h1>Loja</h1>
+    <p>
+      {produtos.length} peças prontas, feitas à mão: nenhuma é igual a outra. Escolha a sua e finalize pelo WhatsApp.
     </p>
   </section>
 
@@ -58,13 +56,24 @@ const secoes = (Object.keys(grupos) as Grupo[])
 
 <style>
   .loja-head {
-    display: grid;
-    gap: 1.25rem;
-    padding-top: clamp(2.5rem, 4.8vw, 4.25rem);
-    padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1.5rem;
+    padding-top: clamp(1.25rem, 2.2vw, 1.75rem);
+    padding-bottom: clamp(0.9rem, 1.6vw, 1.25rem);
   }
-  .loja-head .lede {
-    max-width: 30em;
+  .loja-head h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--brand);
+  }
+  .loja-head p {
+    font-size: 0.9rem;
+    color: var(--muted);
   }
   .atalhos-bar {
     position: sticky;
@@ -79,7 +88,7 @@ const secoes = (Object.keys(grupos) as Grupo[])
     display: flex;
     gap: 0.5rem;
     overflow-x: auto;
-    padding-block: 0.9rem;
+    padding-block: 0.65rem;
     scrollbar-width: none;
   }
   .atalhos::-webkit-scrollbar {
@@ -89,7 +98,7 @@ const secoes = (Object.keys(grupos) as Grupo[])
     flex: none;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
-    padding: 0.55rem 1.1rem;
+    padding: 0.45rem 0.95rem;
     font-size: 0.72rem;
     font-weight: 500;
     letter-spacing: 0.16em;
@@ -104,11 +113,14 @@ const secoes = (Object.keys(grupos) as Grupo[])
     margin-left: 0.3rem;
     letter-spacing: 0;
   }
+  .grupo:first-child {
+    padding-top: clamp(1.25rem, 2vw, 1.75rem);
+  }
   .loja-corpo {
     padding-bottom: clamp(3.5rem, 6vw, 4.75rem);
   }
   .grupo {
-    padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
     scroll-margin-top: calc(var(--header-h) + 4rem);
   }
   .grupo-head {
@@ -117,20 +129,20 @@ const secoes = (Object.keys(grupos) as Grupo[])
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem 2rem;
-    padding-bottom: 1.25rem;
-    margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+    padding-bottom: 0.75rem;
+    margin-bottom: clamp(1.1rem, 2vw, 1.5rem);
     border-bottom: 1px solid var(--line);
   }
   .grupo-head h2 {
     font-family: var(--serif);
-    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
     font-weight: 300;
     line-height: 1.1;
     letter-spacing: -0.02em;
   }
   .grupo-head p {
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.85rem;
   }
   .grade {
     display: grid;
