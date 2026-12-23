@@ -287,13 +287,13 @@ REELS = {
         'cor': 'eq=contrast=1.06:saturation=1.1:brightness=0.01',
         'xf': 0.35,
         'cenas': [
-            ('P8267', 0.2, 5.6, 1.0),   # as taças na mesa
+            ('P8267', 0.1, 4.6, 1.0),   # as taças na mesa (corta antes do pote amarelo)
             ('P8268', 3.0, 5.2, 1.0),   # taça B na mão
             ('P8269', 0.2, 3.2, 1.0),   # taça R
             ('P8270', 0.3, 4.2, 1.0),   # taça M
         ],
         'textos': [
-            {'cena': 0, 'mais': 0.2, 'dur': 4.6, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Feito sob encomenda',
+            {'cena': 0, 'mais': 0.2, 'dur': 3.9, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Feito sob encomenda',
              'titulo': 'Uma taça para<br><em>cada inicial.</em>'},
             {'cena': 1, 'mais': 0.6, 'dur': 4.4, 'pos': 'baixo', 'tam': 'm',
              'titulo': 'Letras de florzinhas,<br><em>pintadas à mão.</em>'},
