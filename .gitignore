@@ -13,4 +13,5 @@ stories/saida/
 __pycache__/
 impressos/.build/
 impressos/saida/
+reels/saida/
 impressos/pix.txt
