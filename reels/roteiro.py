@@ -321,4 +321,42 @@ REELS = {
                 'chamada': 'Encomende pelo link na bio', 'dur': 3.4},
         'capa': 4.0,
     },
+    'oficina-aniversario': {
+        'arquivo': '23-oficina-criativa-aniversario',
+        'cor': 'eq=contrast=1.05:saturation=1.08:brightness=0.01', 'xf': 0.3,
+        'cenas': [
+            ('F04', 0.0, 2.6, 1.0),    # letreiro do aniversário e a taça com inicial
+            ('OEBF9', 0.3, 2.6, 1.0),  # a mesa posta, com os sousplats em branco
+            ('O4328', 0.5, 1.8, 1.0),  # pincéis, tesouras e cola
+            ('O4325', 1.2, 1.8, 1.0),  # a caixa de guardanapos estampados
+            ('O4326', 0.5, 1.3, 1.0),  # taça R
+            ('O4327', 0.5, 1.3, 1.0),  # taça V
+            ('O4333', 0.8, 1.5, 1.0),  # taça M
+            ('F13', 0.0, 2.4, 1.0),    # a artista ajudando as convidadas
+            ('OWAf', 0.8, 2.8, 1.0),   # pincel nas flores
+            ('O8439', 1.0, 2.4, 1.0),  # limões
+            ('OWAb', 12.6, 2.6, 1.0),  # peixinhos
+            ('F21', 0.0, 2.4, 1.0),    # pintando o "love"
+            ('O4331', 0.3, 6.6, 1.0),  # os sousplats prontos, um a um
+            ('F36', 0.0, 3.2, 1.0),    # a foto do grupo
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.2, 'dur': 4.4, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Oficina criativa',
+             'titulo': 'Um aniversário<br><em>com as mãos na arte.</em>'},
+            {'cena': 2, 'mais': 0.3, 'dur': 3.0, 'pos': 'baixo', 'tam': 'm',
+             'titulo': 'Guardanapos, cola<br><em>e sousplats em branco.</em>'},
+            {'cena': 4, 'mais': 0.2, 'dur': 3.3, 'pos': 'baixo', 'tam': 'm',
+             'titulo': 'Uma taça com inicial<br><em>para cada convidada.</em>'},
+            {'cena': 8, 'mais': 0.3, 'dur': 4.6, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Cada uma cria<br><em>os seus sousplats.</em>'},
+            {'cena': 12, 'mais': 0.5, 'dur': 5.4, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Peças únicas,<br><em>feitas por elas.</em>'},
+            {'cena': 13, 'mais': 0.3, 'dur': 2.8, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Um aniversário<br><em>para guardar.</em>'},
+        ],
+        'fim': {'titulo': 'Leve a oficina<br><em>para a sua festa.</em>',
+                'texto': 'Oficinas temáticas para aniversários, encontros entre amigas e empresas.',
+                'chamada': 'Agende pelo link na bio', 'dur': 3.6},
+        'capa': 1.0,
+    },
 }
