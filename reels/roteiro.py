@@ -308,51 +308,59 @@ REELS = {
         'cor': 'eq=contrast=1.06:saturation=1.1:brightness=0.01',
         'xf': 0.35,
         'cenas': [
-            ('P8263', 0.0, 6.4, 1.0),   # a lata pronta, a câmera se aproxima
+            ('P8263', 2.0, 3.0, 1.0),   # a lata pronta, de perto: o gancho
+            ('LW1', 12.0, 3.9, 1.5),    # listras azuis na lateral
+            ('LW3', 2.0, 4.5, 1.5),     # as letras SARDINES
+            ('LW3', 51.0, 3.6, 1.5),    # a borda com bolinhas
+            ('LW2', 15.0, 4.2, 1.5),    # o peixinho no centro
+            ('LW2', 55.5, 3.0, 1.0),    # encaixando a tampa
             ('P8050', 0.2, 2.6, 0.8),   # a tampa na bancada, entre os pincéis
+            ('P8263', 0.0, 3.4, 1.0),   # a lata pronta, a câmera se aproxima
         ],
         'textos': [
             {'cena': 0, 'mais': 0.2, 'dur': 3.0, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Feito sob encomenda',
              'titulo': 'Parece uma<br><em>lata de sardinha…</em>'},
-            {'cena': 0, 'mais': 3.5, 'dur': 5.4, 'pos': 'baixo', 'tam': 'm',
+            {'cena': 1, 'mais': 0.2, 'dur': 2.3, 'pos': 'alto', 'tam': 'm',
              'titulo': '…mas é porcelana<br><em>pintada à mão.</em>'},
+            {'cena': 2, 'mais': 0.3, 'dur': 4.6, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Letra por letra,<br><em>pincelada por pincelada.</em>'},
         ],
         'fim': {'titulo': 'Do jeitinho<br><em>que você imaginou.</em>', 'texto': 'Peças personalizadas sob encomenda.',
                 'chamada': 'Encomende pelo link na bio', 'dur': 3.4},
-        'capa': 4.0,
+        'capa': 1.0,
     },
     'oficina-aniversario': {
         'arquivo': '23-oficina-criativa-aniversario',
         'cor': 'eq=contrast=1.05:saturation=1.08:brightness=0.01', 'xf': 0.3,
         'cenas': [
-            ('F04', 0.0, 2.6, 1.0),    # letreiro do aniversário e a taça com inicial
-            ('OEBF9', 0.3, 2.6, 1.0),  # a mesa posta, com os sousplats em branco
-            ('O4328', 0.5, 1.8, 1.0),  # pincéis, tesouras e cola
-            ('O4325', 1.2, 1.8, 1.0),  # a caixa de guardanapos estampados
-            ('O4326', 0.5, 1.3, 1.0),  # taça R
-            ('O4327', 0.5, 1.3, 1.0),  # taça V
-            ('O4333', 0.8, 1.5, 1.0),  # taça M
-            ('F13', 0.0, 2.4, 1.0),    # a artista ajudando as convidadas
-            ('OWAf', 0.8, 2.8, 1.0),   # pincel nas flores
+            ('OWAr', 4.0, 3.0, 1.0),   # a mesa cheia, todo mundo trabalhando
+            ('OWAf', 0.8, 2.6, 1.0),   # pincel nas flores
+            ('OWAb', 4.5, 2.4, 1.0),   # aplicando os corações
             ('O8439', 1.0, 2.4, 1.0),  # limões
+            ('OWAr', 10.5, 3.0, 1.0),  # a artista ajudando as convidadas
+            ('OWA1', 7.5, 2.6, 1.0),   # convidada concentrada
+            ('O8442', 1.5, 2.4, 1.0),  # amores-perfeitos
             ('OWAb', 12.6, 2.6, 1.0),  # peixinhos
-            ('F21', 0.0, 2.4, 1.0),    # pintando o "love"
-            ('O4331', 0.3, 6.6, 1.0),  # os sousplats prontos, um a um
-            ('F36', 0.0, 3.2, 1.0),    # a foto do grupo
+            ('OWAr', 30.5, 3.0, 1.0),  # a mesa vista de cima a baixo
+            ('O4327', 0.5, 1.3, 1.0),  # taça V
+            ('O4333', 0.8, 1.4, 1.0),  # taça M
+            ('O4331', 0.3, 6.0, 1.0),  # os jogos americanos prontos, um a um
+            ('OWAr', 52.0, 3.0, 1.0),  # a mesa comprida, no fim da oficina
+            ('F36', 0.0, 3.0, 1.0),    # a foto do grupo
         ],
         'textos': [
-            {'cena': 0, 'mais': 0.2, 'dur': 4.4, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Oficina criativa',
+            {'cena': 0, 'mais': 0.2, 'dur': 4.2, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Oficina criativa',
              'titulo': 'Um aniversário<br><em>com as mãos na arte.</em>'},
-            {'cena': 2, 'mais': 0.3, 'dur': 3.0, 'pos': 'baixo', 'tam': 'm',
-             'titulo': 'Guardanapos, cola<br><em>e sousplats em branco.</em>'},
-            {'cena': 4, 'mais': 0.2, 'dur': 3.3, 'pos': 'baixo', 'tam': 'm',
+            {'cena': 1, 'mais': 2.1, 'dur': 3.9, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Guardanapo, cola<br><em>e 4 jogos americanos lisos.</em>'},
+            {'cena': 5, 'mais': 0.3, 'dur': 4.6, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Cada uma cria<br><em>o seu, do seu jeito.</em>'},
+            {'cena': 9, 'mais': 0.1, 'dur': 2.4, 'pos': 'baixo', 'tam': 'm',
              'titulo': 'Uma taça com inicial<br><em>para cada convidada.</em>'},
-            {'cena': 8, 'mais': 0.3, 'dur': 4.6, 'pos': 'alto', 'tam': 'm',
-             'titulo': 'Cada uma cria<br><em>os seus sousplats.</em>'},
-            {'cena': 12, 'mais': 0.5, 'dur': 5.4, 'pos': 'alto', 'tam': 'm',
+            {'cena': 11, 'mais': 0.5, 'dur': 5.0, 'pos': 'alto', 'tam': 'm',
              'titulo': 'Peças únicas,<br><em>feitas por elas.</em>'},
-            {'cena': 13, 'mais': 0.3, 'dur': 2.8, 'pos': 'alto', 'tam': 'm',
-             'titulo': 'Um aniversário<br><em>para guardar.</em>'},
+            {'cena': 13, 'mais': 0.2, 'dur': 2.7, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Memórias<br><em>que ficam.</em>'},
         ],
         'fim': {'titulo': 'Leve a oficina<br><em>para a sua festa.</em>',
                 'texto': 'Oficinas temáticas para aniversários, encontros entre amigas e empresas.',
