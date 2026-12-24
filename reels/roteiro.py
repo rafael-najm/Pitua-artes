@@ -392,4 +392,34 @@ REELS = {
                 'chamada': 'Siga @pituaartes', 'dur': 3.0},
         'capa': 1.0,
     },
+
+    'castical-shabat': {
+        # Encomenda: par de castiçais de Shabat com folhas azuis e letras em ouro.
+        'arquivo': '25-castical-de-shabat',
+        'cor': 'eq=contrast=1.05:saturation=1.08:brightness=0.01', 'xf': 0.3,
+        'cenas': [
+            ('C8272', 0.5, 3.2, 1.0),   # os castiçais prontos: o gancho
+            ('C8070', 0.3, 2.6, 1.0),   # a porcelana ainda branca
+            ('C8072', 3.5, 6.0, 2.0),   # misturando os tons de azul
+            ('C8074z', 5.0, 5.4, 1.8),   # pintando as folhas
+            ('C8074z', 16.0, 4.5, 1.8),  # mais folhas, de perto
+            ('C8272', 13.5, 6.0, 1.3),  # na mão, girando
+            ('CFOTO', 0.0, 3.4, 1.0),   # o par pronto
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.2, 'dur': 2.9, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Feito sob encomenda',
+             'titulo': 'Castiçais<br><em>de Shabat.</em>'},
+            {'cena': 1, 'mais': 0.2, 'dur': 2.3, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Começa na<br><em>porcelana branca.</em>'},
+            {'cena': 2, 'mais': 0.2, 'dur': 2.7, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Os tons de azul<br><em>misturados à mão.</em>'},
+            {'cena': 3, 'mais': 0.3, 'dur': 4.8, 'pos': 'baixo', 'tam': 'm',
+             'titulo': 'Folha por folha,<br><em>no pincel.</em>'},
+            {'cena': 5, 'mais': 0.3, 'dur': 3.9, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Shabat e Shalom<br><em>escritos em ouro.</em>'},
+        ],
+        'fim': {'titulo': 'Do jeitinho<br><em>que você imaginou.</em>', 'texto': 'Peças personalizadas sob encomenda.',
+                'chamada': 'Encomende pelo link na bio', 'dur': 3.4},
+        'capa': 1.0,
+    },
 }
