@@ -14,6 +14,8 @@ body { background: transparent; -webkit-font-smoothing: antialiased; }
 .titulo { font-family: 'Newsreader', serif; font-weight: 300; font-size: 112px; line-height: 1.02; letter-spacing: -0.02em; }
 .titulo.m { font-size: 88px; line-height: 1.08; }
 .titulo em { font-style: italic; color: #bfeef2; }
+.so-leia::before { display: none; }
+.oculto { visibility: hidden; }
 .leia { display: inline-block; margin-top: 40px; padding: 18px 38px; border-radius: 999px; background: #f7f0e6; color: #174b83; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 46px; letter-spacing: 0.01em; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }
 .texto { margin-top: 22px; font-size: 40px; font-weight: 350; line-height: 1.4; color: rgb(255 255 255 / 0.92); }
 

@@ -55,6 +55,9 @@ def texto(t):
     tx = f'<p class="texto">{t["texto"]}</p>' if t.get('texto') else ''
     if t.get('leia'):  # chamada em destaque, para Reels com o passo a passo na legenda
         tx += f'<p class="leia">{t["leia"]}</p>'
+    if t.get('so_leia'):  # só a chamada, no mesmo lugar: o título fica invisível e entra em outro texto
+        return (f'<div class="ov {pos} so-leia"><div class="bloco"><div class="oculto">{eb}'
+                f'<h1 class="titulo {t.get("tam", "")}">{t["titulo"]}</h1></div><p class="leia">{t["leia"]}</p></div></div>')
     return (f'<div class="ov {pos}"><div class="bloco">{eb}'
             f'<h1 class="titulo {t.get("tam", "")}">{t["titulo"]}</h1>{tx}</div></div>')
 
