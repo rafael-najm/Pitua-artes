@@ -466,4 +466,48 @@ REELS = {
         'fim': {'titulo': '', 'dur': 3.0},
         'capa': 1.0,
     },
+
+    'mural-orquideas': {
+        # Mural da casa da Nathaly: parede sem graça + 4 azulejos que sobraram de uma obra.
+        'arquivo': '30-mural-de-orquideas',
+        'cor': 'eq=contrast=1.06:saturation=1.12:brightness=0.01', 'xf': 0.25,
+        'cenas': [
+            ('M09', 0.3, 7.5, 2.6),    # gancho: a câmera chega no mural pronto
+            ('M16T', 0.0, 1.4, 0.6),   # antes: a parede com o reboco à mostra
+            ('M06', 0.2, 4.0, 1.6),    # os azulejos lisos, já com a borda
+            ('M01', 0.2, 3.6, 1.4),    # as tintas e os pincéis
+            ('M05', 0.3, 5.6, 1.8),    # pintando a borda azul e amarela
+            ('M02', 0.2, 5.6, 2.0),    # as orquídeas no azulejo
+            ('M04', 0.3, 9.0, 3.0),    # pétala por pétala, de perto
+            ('M16T', 2.7, 4.0, 1.6),   # obra: a argamassa na parede
+            ('M16T', 10.8, 4.2, 1.5),  # os azulejos sobem
+            ('M16T', 20.3, 5.0, 1.6),  # o mural se completa
+            ('M10', 26.0, 8.0, 2.2),   # detalhes de perto
+            ('M14', 17.0, 8.0, 2.4),   # mais detalhes
+            ('M13', 0.5, 5.5, 1.6),    # pronto, entre as plantas
+            ('M15', 0.5, 6.0, 1.8),    # o mural na parede, de longe
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 2.6, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Arte na parede',
+             'titulo': 'Uma parede sem graça<br><em>virou isso.</em>'},
+            {'cena': 1, 'mais': 0.1, 'dur': 2.1, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Era assim:<br><em>só reboco.</em>'},
+            {'cena': 2, 'mais': 0.1, 'dur': 2.3, 'pos': 'alto', 'tam': 'm',
+             'titulo': '4 azulejos que sobraram<br><em>de uma obra…</em>'},
+            {'cena': 3, 'mais': 0.1, 'dur': 2.3, 'pos': 'alto', 'tam': 'm',
+             'titulo': '…tintas<br><em>e pincel.</em>'},
+            {'cena': 4, 'mais': 0.1, 'dur': 2.8, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Primeiro,<br><em>a borda.</em>'},
+            {'cena': 5, 'mais': 0.1, 'dur': 5.4, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Depois, as orquídeas,<br><em>pétala por pétala.</em>'},
+            {'cena': 7, 'mais': 0.1, 'dur': 7.5, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Depois, a obra:<br><em>azulejo por azulejo.</em>'},
+            {'cena': 10, 'mais': 0.2, 'dur': 6.3, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Cada detalhe<br><em>pintado à mão.</em>'},
+            {'cena': 12, 'mais': 0.2, 'dur': 6.3, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Pronto: a parede<br><em>ganhou vida.</em>'},
+        ],
+        'fim': {'titulo': '', 'dur': 3.0},  # o vídeo do logo entra sozinho
+        'capa': 1.0,
+    },
 }
