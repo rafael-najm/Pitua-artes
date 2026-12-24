@@ -450,4 +450,20 @@ REELS = {
                 'chamada': 'Siga @pituaartes', 'dur': 3.0},
         'capa': 1.0,
     },
+
+    'vela-tie-dye': {
+        # Velas tie-dye: um texto só do começo ao fim e o passo a passo na legenda do post.
+        'arquivo': '29-vela-tie-dye',
+        'xf': 0.3,
+        'cenas': [
+            ('VL1', 0.0, 7.4, 1.0),   # as velas coloridas sobre a toalha xadrez
+            ('VL2', 0.0, 5.0, 0.9),   # embaladas, prontas para presentear
+        ],
+        'textos': [
+            {'de': 0.2, 'ate': 12.4, 'pos': 'alto', 'eyebrow': 'Passo a passo',
+             'titulo': 'Como fazer<br><em>vela tie-dye</em>', 'leia': 'Leia a legenda ↓'},
+        ],
+        'fim': {'titulo': '', 'dur': 3.0},
+        'capa': 1.0,
+    },
 }

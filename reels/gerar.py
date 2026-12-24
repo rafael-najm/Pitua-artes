@@ -53,6 +53,8 @@ def texto(t):
         return f'<div class="ov kids {pos}"><div class="bloco">{faixas}</div></div>'
     eb = f'<p class="eyebrow">{t["eyebrow"]}</p>' if t.get('eyebrow') else ''
     tx = f'<p class="texto">{t["texto"]}</p>' if t.get('texto') else ''
+    if t.get('leia'):  # chamada em destaque, para Reels com o passo a passo na legenda
+        tx += f'<p class="leia">{t["leia"]}</p>'
     return (f'<div class="ov {pos}"><div class="bloco">{eb}'
             f'<h1 class="titulo {t.get("tam", "")}">{t["titulo"]}</h1>{tx}</div></div>')
 
