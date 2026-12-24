@@ -367,4 +367,29 @@ REELS = {
                 'chamada': 'Agende pelo link na bio', 'dur': 3.6},
         'capa': 1.0,
     },
+
+    'dica-guardanapo': {
+        # Dica de decoupage: soltar as camadas do guardanapo com fita adesiva.
+        'arquivo': '24-dica-camadas-do-guardanapo',
+        'cor': 'eq=contrast=1.05:saturation=1.08:brightness=0.01', 'xf': 0.3,
+        'cenas': [
+            ('DV1', 0.2, 4.0, 1.4),    # tentando soltar com os dedos
+            ('DV2', 0.3, 3.2, 1.2),    # a fita adesiva na pontinha
+            ('DV2', 3.6, 2.6, 1.0),    # puxa: a camada branca solta
+            ('DV2', 11.4, 5.6, 1.3),   # a camada da frente fica inteira
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 2.7, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Dica de decoupage',
+             'titulo': 'As camadas do guardanapo<br><em>não querem soltar?</em>'},
+            {'cena': 1, 'mais': 0.2, 'dur': 2.5, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Cole um pedacinho<br><em>de fita adesiva na ponta…</em>'},
+            {'cena': 2, 'mais': 0.1, 'dur': 2.2, 'pos': 'alto', 'tam': 'm',
+             'titulo': '…e puxe!'},
+            {'cena': 3, 'mais': 0.3, 'dur': 3.6, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'A camada da frente<br><em>sai inteirinha.</em>'},
+        ],
+        'fim': {'titulo': 'Salve para<br><em>a sua próxima peça.</em>', 'texto': 'Mais dicas e oficinas de decoupage na Pituá.',
+                'chamada': 'Siga @pituaartes', 'dur': 3.0},
+        'capa': 1.0,
+    },
 }
