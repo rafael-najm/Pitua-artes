@@ -471,38 +471,53 @@ REELS = {
 
     'mural-orquideas': {
         # Mural da casa da Nathaly: parede sem graça + 4 azulejos que sobraram de uma obra.
-        # Ordem da pintura: primeiro as orquídeas, depois a borda.
+        # Ordem da pintura: primeiro as orquídeas, depois a borda. Versão longa, com mais pintura e montagem.
         'arquivo': '30-mural-de-orquideas',
         'cor': 'eq=contrast=1.06:saturation=1.12:brightness=0.01', 'xf': 0.25,
         'cenas': [
-            ('M09', 0.3, 7.5, 2.6),    # gancho: a câmera chega no mural pronto
-            ('M01', 0.2, 3.6, 1.4),    # as tintas e os pincéis
-            ('M02', 0.2, 5.6, 2.0),    # as orquídeas no azulejo
-            ('M04', 0.3, 9.0, 3.0),    # pétala por pétala, de perto
-            ('M05', 0.3, 5.6, 1.8),    # depois, a borda azul e amarela
-            ('M06', 0.2, 4.0, 1.6),    # os azulejos prontos, ainda na mesa
-            ('M16T', 2.7, 4.0, 1.6),   # obra: a argamassa na parede
-            ('M16T', 10.8, 4.2, 1.5),  # os azulejos sobem
-            ('M16T', 20.3, 5.0, 1.6),  # o mural se completa
-            ('M10', 26.0, 8.0, 2.2),   # detalhes de perto
-            ('M14', 17.0, 8.0, 2.4),   # mais detalhes
-            ('M13', 0.5, 5.5, 1.6),    # pronto, entre as plantas
-            ('M15', 0.5, 6.0, 1.8),    # o mural na parede, de longe
+            ('M09', 0.3, 7.5, 2.6),     # gancho: a câmera chega no mural pronto
+            ('M01', 0.2, 3.8, 1.2),     # as tintas e os pincéis
+            ('M21', 0.0, 12.0, 2.2),    # o painel começando: as primeiras flores
+            ('M18', 1.5, 8.5, 1.6),     # pintando a orquídea
+            ('M19', 3.0, 11.0, 2.4),    # o pincel de perto
+            ('M20', 5.0, 17.0, 3.2),    # os pontinhos nas pétalas
+            ('M19', 31.0, 7.0, 1.8),    # mais uma pétala
+            ('M02', 0.2, 5.8, 1.6),     # as orquídeas prontas no azulejo
+            ('M04', 0.3, 10.0, 2.4),    # de perto
+            ('M05', 0.0, 6.4, 1.3),     # pintando a borda, à mão
+            ('M06', 0.0, 6.3, 1.4),     # montando o painel na mesa
+            ('M16T', 0.0, 2.6, 1.0),    # obra: começa a argamassa
+            ('M16T', 2.7, 4.3, 1.6),    # a argamassa na parede
+            ('M16T', 10.8, 4.7, 1.5),   # os azulejos sobem
+            ('M16T', 15.5, 4.8, 1.7),   # a borda vai entrando
+            ('M16T', 20.3, 6.3, 1.7),   # o mural se completa
+            ('M10', 22.0, 12.0, 2.6),   # detalhes de perto
+            ('M14', 17.0, 10.0, 2.8),   # mais detalhes
+            ('M13', 0.5, 5.5, 1.6),     # pronto, entre as plantas
+            ('M15', 0.5, 7.5, 2.2),     # o mural na parede, de longe
         ],
         'textos': [
             {'cena': 0, 'mais': 0.1, 'dur': 2.6, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Arte na parede',
              'titulo': 'Uma parede sem graça<br><em>virou isso.</em>'},
-            {'cena': 1, 'mais': 0.1, 'dur': 2.3, 'pos': 'alto', 'tam': 'm',
+            {'cena': 1, 'mais': 0.1, 'dur': 2.8, 'pos': 'alto', 'tam': 'm',
              'titulo': '4 azulejos que sobraram de uma obra,<br><em>tintas e pincel.</em>'},
-            {'cena': 2, 'mais': 0.1, 'dur': 5.4, 'pos': 'alto', 'tam': 'm',
-             'titulo': 'Primeiro, as orquídeas,<br><em>pétala por pétala.</em>'},
-            {'cena': 4, 'mais': 0.1, 'dur': 2.8, 'pos': 'alto', 'tam': 'm',
-             'titulo': 'Depois,<br><em>a borda.</em>'},
-            {'cena': 6, 'mais': 0.1, 'dur': 7.5, 'pos': 'alto', 'tam': 'm',
-             'titulo': 'Então, a obra:<br><em>azulejo por azulejo.</em>'},
-            {'cena': 9, 'mais': 0.2, 'dur': 6.3, 'pos': 'alto', 'tam': 'm',
+            {'cena': 2, 'mais': 0.1, 'dur': 5.0, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Primeiro,<br><em>as orquídeas…</em>'},
+            {'cena': 4, 'mais': 0.1, 'dur': 4.2, 'pos': 'alto', 'tam': 'm',
+             'titulo': '…pétala<br><em>por pétala.</em>'},
+            {'cena': 7, 'mais': 0.1, 'dur': 3.2, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Flor<br><em>por flor.</em>'},
+            {'cena': 9, 'mais': 0.2, 'dur': 4.4, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Depois, a borda,<br><em>folha por folha.</em>'},
+            {'cena': 10, 'mais': 0.2, 'dur': 4.0, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Montando<br><em>o painel.</em>'},
+            {'cena': 11, 'mais': 0.1, 'dur': 4.6, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Então, a obra:<br><em>a argamassa na parede…</em>'},
+            {'cena': 13, 'mais': 0.2, 'dur': 7.8, 'pos': 'alto', 'tam': 'm',
+             'titulo': '…e azulejo<br><em>por azulejo.</em>'},
+            {'cena': 16, 'mais': 0.2, 'dur': 7.6, 'pos': 'alto', 'tam': 'm',
              'titulo': 'Cada detalhe<br><em>pintado à mão.</em>'},
-            {'cena': 11, 'mais': 0.2, 'dur': 6.3, 'pos': 'alto', 'tam': 'm',
+            {'cena': 18, 'mais': 0.2, 'dur': 6.0, 'pos': 'alto', 'tam': 'm',
              'titulo': 'Pronto: a parede<br><em>ganhou vida.</em>'},
         ],
         'fim': {'titulo': '', 'dur': 3.0},  # o vídeo do logo entra sozinho
