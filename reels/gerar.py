@@ -1,7 +1,8 @@
 """Monta os Reels da Pituá a partir dos clipes do ensaio (versões 1080x1920 em BRUTOS/mezz).
 
-Cada Reel é uma lista de cenas (clipe, início, duração no bruto, velocidade), textos por cima
-(com as fontes e cores do site) e uma cartela final. Sem música: a música entra no próprio Instagram.
+Cada Reel é uma lista de cenas (clipe, início, duração no bruto, velocidade) e textos por cima
+(com as fontes e cores do site). Todo Reel termina com o vídeo do logo (reels/encerramento.mp4);
+a cartela antiga só entra com 'cartela': True em 'fim'. Sem música: a música entra no próprio Instagram.
 
 Uso: BRUTOS=/caminho/brutos SAIDA=/caminho/saida python3 reels/gerar.py [nome ...]
 """
@@ -21,6 +22,7 @@ SAIDA = Path(os.environ['SAIDA'])
 TMP = SAIDA / '.tmp'
 LOGO = (RAIZ / 'src/assets/marca/pitua-logo.png').as_uri()
 LOGO_CLARO = (RAIZ / 'src/assets/marca/pitua-logo-escuro.png').as_uri()
+ENCERRAMENTO = PASTA / 'encerramento.mp4'  # o logo da Pituá, no fim de todo Reel
 
 FPS = 30
 COR = ("eq=contrast=1.1:brightness=0.005:saturation=1.25,"
@@ -118,12 +120,18 @@ def monta(nome, r):
            '-c:v', 'libx264', '-crf', 14, '-preset', 'fast', '-an', out)
         cenas.append(out)
         durs.append(round(src / vel, 3))
-    tfim = r['fim'].get('dur', 3.2)
     out = d / 'fim.mp4'
-    sh('ffmpeg', '-v', 'error', '-y', '-loop', 1, '-t', tfim, '-i', cartela[0],
-       '-vf', f'fps={FPS},format=yuv420p', '-c:v', 'libx264', '-crf', 14, '-preset', 'fast', out)
+    if r['fim'].get('cartela'):
+        tfim = r['fim'].get('dur', 3.2)
+        sh('ffmpeg', '-v', 'error', '-y', '-loop', 1, '-t', tfim, '-i', cartela[0],
+           '-vf', f'fps={FPS},format=yuv420p', '-c:v', 'libx264', '-crf', 14, '-preset', 'fast', out)
+    else:
+        tfim = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                                     ENCERRAMENTO], capture_output=True, text=True, check=True).stdout)
+        sh('ffmpeg', '-v', 'error', '-y', '-i', ENCERRAMENTO, '-vf', f'fps={FPS},format=yuv420p',
+           '-c:v', 'libx264', '-crf', 14, '-preset', 'fast', '-an', out)
     cenas.append(out)
-    durs.append(tfim)
+    durs.append(round(tfim, 3))
 
     # 2. junta com transições suaves e põe os textos por cima
     XF = r.get('xf', 0.4)
