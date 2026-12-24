@@ -422,4 +422,32 @@ REELS = {
                 'chamada': 'Encomende pelo link na bio', 'dur': 3.4},
         'capa': 1.0,
     },
+
+    'tinta-porcelana': {
+        # Como se faz a tinta de porcelana: pigmento em pó + óleo de copaíba, e o forno fixa.
+        'arquivo': '26-como-se-faz-a-tinta',
+        'cor': 'eq=contrast=1.05:saturation=1.08:brightness=0.01', 'xf': 0.3,
+        'cenas': [
+            ('C8072z', 0.3, 3.2, 1.2),   # o pigmento em pó vai para o azulejo
+            ('C8072z', 3.6, 2.4, 1.0),   # a gota de óleo de copaíba
+            ('C8072z', 5.0, 6.0, 1.8),   # misturando com a espátula
+            ('C8074z', 5.0, 5.4, 1.8),   # pintando o castiçal
+            ('C8272', 13.5, 6.0, 1.2),   # a peça pronta, depois do forno
+        ],
+        'textos': [
+            {'cena': 0, 'mais': 0.1, 'dur': 2.7, 'pos': 'alto', 'tam': 'm', 'eyebrow': 'Pintura em porcelana',
+             'titulo': 'A tinta começa assim:<br><em>pigmento em pó.</em>'},
+            {'cena': 1, 'mais': 0.1, 'dur': 2.1, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Para virar tinta,<br><em>um óleo especial.</em>'},
+            {'cena': 2, 'mais': 0.1, 'dur': 3.1, 'pos': 'alto', 'tam': 'm',
+             'titulo': 'Eu uso<br><em>óleo de copaíba.</em>'},
+            {'cena': 3, 'mais': 0.2, 'dur': 2.6, 'pos': 'baixo', 'tam': 'm',
+             'titulo': 'Depois da pintura…'},
+            {'cena': 4, 'mais': 0.2, 'dur': 4.5, 'pos': 'alto', 'tam': 'm',
+             'titulo': '…vai ao forno a 800 °C<br><em>e a tinta se fixa.</em>'},
+        ],
+        'fim': {'titulo': 'Arte feita<br><em>para durar.</em>', 'texto': 'Peças de porcelana pintadas à mão, sob encomenda.',
+                'chamada': 'Siga @pituaartes', 'dur': 3.0},
+        'capa': 1.0,
+    },
 }
