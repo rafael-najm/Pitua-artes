@@ -527,33 +527,32 @@ REELS = {
     'vira-ouro': {
         # Trend do áudio "no que que eu sou ruim? tudo que eu me proponho a fazer vira ouro".
         # O vídeo sai sem som: o áudio entra no Instagram com "Usar áudio". Cortes rápidos (~1,3 s)
-        # mais pintura que peça pronta (sem decoupage), as peças intercaladas; o mural pronto entra no "olha a obra de arte".
+        # pintura e peça pronta intercaladas, sem repetir pintura nem mostrar peça branca; o mural pronto entra no "olha a obra de arte".
         'arquivo': '32-vira-ouro',
         'cor': 'eq=contrast=1.06:saturation=1.12:brightness=0.01', 'xf': 0.12,
-        'cenas': [  # alterna pintura e peça pronta, sem repetir trecho
+        'cenas': [  # alterna pintura e peça pronta; cada pintura aparece uma vez só
             ('LW1', 20.0, 2.9, 2.0),    # pintando a latinha de sardinha
-            ('A-vaso-rouen', 0.0, 2.2, 1.52),
-            ('M20', 30.0, 2.9, 2.0),    # pintando as flores do mural
-            ('P8268', 1.0, 1.45, 1.0),  # taça com inicial
-            ('C8074', 5.0, 2.9, 2.0),   # pintando o castiçal
+            ('DC8138', 1.0, 1.45, 1.0), # jogos americanos com decoupage
+            ('TF4312', 14.0, 2.9, 2.0), # pintando a taça folhagem
             ('L490P', 0.4, 1.45, 1.0),  # relógio Imari, com os ponteiros
-            ('M19', 10.0, 2.9, 2.0),    # pintando as orquídeas
-            ('VL1', 1.0, 1.45, 1.0),    # velas tie-dye
-            ('M05', 1.0, 2.9, 2.0),     # a borda do mural
+            ('M20', 30.0, 2.9, 2.0),    # pintando as flores do mural
+            ('TL8271', 2.0, 1.45, 1.0), # taças com letras
+            ('C8074', 5.0, 2.9, 2.0),   # pintando o castiçal
+            ('A-jarra-gladiolos', 0.0, 2.2, 1.52),
+            ('DC8136', 0.0, 2.9, 2.0),  # montando a decoupage de hibiscos
             ('M09', 0.3, 6.0, 2.6),     # "olha a obra de arte": o mural pronto
-            ('C8072', 3.0, 2.9, 2.0),   # a tinta no azulejo
-            ('A-potiche-tulipa', 0.0, 2.2, 1.52),
-            ('M18', 2.0, 2.9, 2.0),     # o caule da orquídea
+            ('M05', 1.0, 2.9, 2.0),     # a borda do mural
+            ('VL1', 1.0, 1.45, 1.0),    # velas tie-dye
+            ('O4331', 0.3, 2.9, 2.0),   # oficina: os jogos americanos prontos
             ('Q1', 1.0, 1.45, 1.0),     # o quadro das garças
-            ('LW3', 10.0, 2.9, 2.0),    # a latinha de outro ângulo
+            ('DC8142', 5.5, 1.45, 1.0), # prato com decoupage de flores
             ('A-elefante-real', 0.0, 2.2, 1.52),
-            ('M06', 1.0, 2.9, 2.0),     # os azulejos lado a lado
-            ('M13', 0.0, 6.4, 1.16),    # final: o mural na parede
+            ('M13', 0.0, 6.4, 0.95),    # final: o mural na parede
         ],
         'textos': [
-            {'de': 0.15, 'ate': 23.3, 'pos': 'alto', 'tam': 'm',
+            {'de': 0.15, 'ate': 21.9, 'pos': 'alto', 'tam': 'm',
              'titulo': 'Eu tentando descobrir<br><em>no que eu sou ruim</em>'},
-            {'cena': 17, 'mais': 0.4, 'dur': 4.4, 'pos': 'alto', 'tam': 'm',
+            {'cena': 16, 'mais': 0.4, 'dur': 5.4, 'pos': 'alto', 'tam': 'm',
              'titulo': 'Spoiler:<br><em>ainda não descobri.</em>'},
         ],
         'fim': {'titulo': ''},
