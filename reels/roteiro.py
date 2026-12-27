@@ -527,35 +527,33 @@ REELS = {
     'vira-ouro': {
         # Trend do áudio "no que que eu sou ruim? tudo que eu me proponho a fazer vira ouro".
         # O vídeo sai sem som: o áudio entra no Instagram com "Usar áudio". Cortes rápidos (~1,3 s)
-        # quase só cenas de pintura (sem decoupage), poucas peças prontas; o mural pronto entra no "olha a obra de arte".
+        # mais pintura que peça pronta (sem decoupage), as peças intercaladas; o mural pronto entra no "olha a obra de arte".
         'arquivo': '32-vira-ouro',
         'cor': 'eq=contrast=1.06:saturation=1.12:brightness=0.01', 'xf': 0.12,
-        'cenas': [
-            ('LW1', 20.0, 3.0, 2.0),    # pintando a latinha de sardinha
-            ('C8074', 5.0, 2.8, 2.0),   # pintando o castiçal
-            ('M20', 30.0, 2.8, 2.0),    # pintando as flores do mural
-            ('C8072', 3.0, 2.8, 2.0),   # a tinta no azulejo
-            ('L490P', 0.4, 1.4, 1.0),   # relógio Imari, já com os ponteiros
-            ('M05', 1.0, 2.8, 2.0),     # a borda do mural
-            ('LW2', 30.0, 2.8, 2.0),    # mais latinha
-            ('M19', 10.0, 2.8, 2.0),    # pintando as orquídeas
-            ('M18', 2.0, 2.8, 2.0),     # o caule da orquídea
+        'cenas': [  # alterna pintura e peça pronta, sem repetir trecho
+            ('LW1', 20.0, 2.9, 2.0),    # pintando a latinha de sardinha
+            ('A-vaso-rouen', 0.0, 2.2, 1.52),
+            ('M20', 30.0, 2.9, 2.0),    # pintando as flores do mural
+            ('P8268', 1.0, 1.45, 1.0),  # taça com inicial
+            ('C8074', 5.0, 2.9, 2.0),   # pintando o castiçal
+            ('L490P', 0.4, 1.45, 1.0),  # relógio Imari, com os ponteiros
+            ('M19', 10.0, 2.9, 2.0),    # pintando as orquídeas
+            ('VL1', 1.0, 1.45, 1.0),    # velas tie-dye
+            ('M05', 1.0, 2.9, 2.0),     # a borda do mural
             ('M09', 0.3, 6.0, 2.6),     # "olha a obra de arte": o mural pronto
-            ('M20', 80.0, 2.8, 2.0),    # o pincel na orquídea
-            ('C8074', 12.0, 2.8, 2.0),  # mais castiçal
-            ('P8268', 1.0, 1.4, 1.0),   # taça com inicial pronta
-            ('M20', 60.0, 2.8, 2.0),    # mais flores
-            ('LW1', 45.0, 2.8, 2.0),    # detalhe da latinha
-            ('M19', 25.0, 2.8, 2.0),    # pétala por pétala
-            ('M19', 33.0, 2.8, 2.0),    # mais orquídea
-            ('M05', 4.0, 2.8, 2.0),     # folha por folha
-            ('M18', 20.0, 2.8, 2.0),    # mais pintura
-            ('M13', 0.0, 6.4, 1.6),     # final: o mural na parede
+            ('C8072', 3.0, 2.9, 2.0),   # a tinta no azulejo
+            ('A-potiche-tulipa', 0.0, 2.2, 1.52),
+            ('M18', 2.0, 2.9, 2.0),     # o caule da orquídea
+            ('Q1', 1.0, 1.45, 1.0),     # o quadro das garças
+            ('LW3', 10.0, 2.9, 2.0),    # a latinha de outro ângulo
+            ('A-elefante-real', 0.0, 2.2, 1.52),
+            ('M06', 1.0, 2.9, 2.0),     # os azulejos lado a lado
+            ('M13', 0.0, 6.4, 1.16),    # final: o mural na parede
         ],
         'textos': [
-            {'de': 0.15, 'ate': 25.4, 'pos': 'alto', 'tam': 'm',
+            {'de': 0.15, 'ate': 23.3, 'pos': 'alto', 'tam': 'm',
              'titulo': 'Eu tentando descobrir<br><em>no que eu sou ruim</em>'},
-            {'cena': 19, 'mais': 0.3, 'dur': 3.6, 'pos': 'alto', 'tam': 'm',
+            {'cena': 17, 'mais': 0.4, 'dur': 4.4, 'pos': 'alto', 'tam': 'm',
              'titulo': 'Spoiler:<br><em>ainda não descobri.</em>'},
         ],
         'fim': {'titulo': ''},
