@@ -527,29 +527,29 @@ REELS = {
     'vira-ouro': {
         # Trend do áudio "no que que eu sou ruim? tudo que eu me proponho a fazer vira ouro".
         # O vídeo sai sem som: o áudio entra no Instagram com "Usar áudio". Cortes rápidos (~1,3 s)
-        # passando por tudo que a Nathaly faz; o mural pronto entra no "olha a obra de arte".
+        # quase só cenas de pintura (sem decoupage), poucas peças prontas; o mural pronto entra no "olha a obra de arte".
         'arquivo': '32-vira-ouro',
         'cor': 'eq=contrast=1.06:saturation=1.12:brightness=0.01', 'xf': 0.12,
         'cenas': [
             ('LW1', 20.0, 3.0, 2.0),    # pintando a latinha de sardinha
-            ('P8268', 1.0, 1.4, 1.0),   # taça com inicial
-            ('VL1', 1.0, 1.4, 1.0),     # velas tie-dye
-            ('DV1', 2.0, 2.8, 2.0),     # decoupage no jogo americano
-            ('L490', 0.4, 1.4, 1.0),    # relógio Imari
             ('C8074', 5.0, 2.8, 2.0),   # pintando o castiçal
-            ('O4331', 2.0, 1.4, 1.0),   # oficina: jogos americanos
-            ('Q1', 1.0, 1.4, 1.0),      # o quadro das garças
-            ('M19', 10.0, 2.8, 2.0),    # pintando as orquídeas do mural
-            ('M09', 0.3, 6.0, 2.6),     # "olha a obra de arte": o mural pronto
-            ('A-jardineira-mata-atlantica', 0.0, 2.7, 1.9),
-            ('O4333', 0.5, 1.4, 1.0),   # oficina: taça com inicial
-            ('A-elefante-real', 0.0, 2.2, 1.6),
+            ('M20', 30.0, 2.8, 2.0),    # pintando as flores do mural
+            ('C8072', 3.0, 2.8, 2.0),   # a tinta no azulejo
+            ('L490P', 0.4, 1.4, 1.0),   # relógio Imari, já com os ponteiros
             ('M05', 1.0, 2.8, 2.0),     # a borda do mural
             ('LW2', 30.0, 2.8, 2.0),    # mais latinha
-            ('A-potiche-tulipa', 0.0, 2.2, 1.6),
-            ('OWAf', 3.0, 1.4, 1.0),    # oficina: pintando o jogo americano
-            ('A-vasos-orquideas', 0.0, 2.2, 1.6),
-            ('VL2', 1.0, 1.4, 1.0),     # velas embaladas
+            ('M19', 10.0, 2.8, 2.0),    # pintando as orquídeas
+            ('M18', 2.0, 2.8, 2.0),     # o caule da orquídea
+            ('M09', 0.3, 6.0, 2.6),     # "olha a obra de arte": o mural pronto
+            ('M20', 80.0, 2.8, 2.0),    # o pincel na orquídea
+            ('C8074', 12.0, 2.8, 2.0),  # mais castiçal
+            ('P8268', 1.0, 1.4, 1.0),   # taça com inicial pronta
+            ('M20', 60.0, 2.8, 2.0),    # mais flores
+            ('LW1', 45.0, 2.8, 2.0),    # detalhe da latinha
+            ('M19', 25.0, 2.8, 2.0),    # pétala por pétala
+            ('M19', 33.0, 2.8, 2.0),    # mais orquídea
+            ('M05', 4.0, 2.8, 2.0),     # folha por folha
+            ('M18', 20.0, 2.8, 2.0),    # mais pintura
             ('M13', 0.0, 6.4, 1.6),     # final: o mural na parede
         ],
         'textos': [
